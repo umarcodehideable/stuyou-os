@@ -398,6 +398,7 @@ function focus_(w){if(active===w&&!w.min)return;active=w;w.min=false;w.el.hidden
 function top_(){active=null;const n=wins.filter(w=>!w.min).sort((a,b)=>b.el.style.zIndex-a.el.style.zIndex)[0];if(n)focus_(n);else tasks()}
 async function close_(w){if(w.canClose&&!await w.canClose())return;if(w.done)w.done();w.el.remove();wins=wins.filter(x=>x!==w);top_()}
 if(!SB.url){APPS.cloud.hide=1;C=null}
+if(!HELP)APPS.vpn.hide=1; // a website cannot open a VPN, so show it only with the Windows helper
 const PINS=['files','apps',...(SB.url?['cloud']:[]),'notes','paint','term','settings'];
 function tasks(){const keys=[...new Set([...PINS,...wins.map(w=>w.key)])];$('#tasks').replaceChildren(...keys.map(key=>{const mine=wins.filter(w=>w.key===key),a=mine[0]?.a,on=active&&active.key===key,t=a?a.name:APPS[key].t;
  return h('button.task'+(mine.length?'.open':'')+(on?'.on':''),{title:t,ariaLabel:t,onclick(){hideMenus();if(!mine.length)return open_(key);if(on){if(mine.length>1)focus_(mine[(mine.indexOf(active)+1)%mine.length]);else{active.min=true;active.el.hidden=true;top_()}}else focus_(mine.at(-1))}},a?ipoIco(a,'s'):ico(key,'s'))}))}
