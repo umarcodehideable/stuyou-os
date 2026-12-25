@@ -1,0 +1,76 @@
+# Stuyou OS
+
+An open source desktop by Stuyou, made in Addu City, Maldives.
+
+Stuyou OS is an early design demo (version 0.1). It runs in a browser and looks and works like an operating system: windows, a taskbar, a start menu and its own program type, `.ipoexe`. It does not replace Windows. The plan is to build the full system on Linux.
+
+## What it has
+
+- Files, Notes, Calculator, Terminal, Paint, Settings and the Reef Mines game
+- Three wallpapers, light and dark mode, and an optional lock screen password
+- App Maker, which turns an HTML page into an `.ipoexe` program
+- With the Windows helper: your real folders, your installed programs and your VPN
+
+## Start it
+
+**Quick look:** download `index.html` and open it in Chrome or Edge.
+
+**With your real files and programs (Windows):**
+
+1. Install [Python 3](https://www.python.org/downloads/). During setup, tick "Add python.exe to PATH".
+2. Press the green **Code** button on this page, then **Download ZIP**, and extract it.
+3. Double-click `Start Stuyou OS.bat` and keep the black window open.
+
+Press F11 to turn full screen on or off.
+
+## Your files can disappear
+
+Files you make in Stuyou OS are saved only in your browser. You lose them if you clear the browser's data or close a private window. They also do not follow you to another browser or computer. Do not keep your only copy of anything important here.
+
+Your real files on your computer are not affected.
+
+## Files
+
+| File | What it does |
+|---|---|
+| `index.html` | The whole desktop |
+| `stuyou_os.py` | The Windows helper. It uses only what comes with Python |
+| `Start Stuyou OS.bat` | Starts the helper |
+| `examples/` | A sample `.ipoexe` program |
+| `supabase.sql` | Optional setup for cloud saving |
+
+## The `.ipoexe` format
+
+An `.ipoexe` file is JSON text:
+
+```json
+{
+  "ipoexe": 1,
+  "name": "My App",
+  "version": "1.0",
+  "width": 420,
+  "height": 600,
+  "icon": "data:image/png;base64,...",
+  "html": "<!DOCTYPE html>..."
+}
+```
+
+`ipoexe`, `name` and `html` are needed. The others are optional. Programs run in a sandbox, so they cannot read your files, your account or the helper. To make a shortcut to an installed Windows program, use `"program": "Microsoft Word"` instead of `html`.
+
+## Cloud saving (optional)
+
+Cloud saving is off. To turn it on, make your own [Supabase](https://supabase.com) project, run `supabase.sql` in its SQL editor, then put your project address and **publishable** key in the `SB` line of `index.html`. Never put a secret or `service_role` key there.
+
+## Safety
+
+- The helper answers only your own computer and only the Stuyou OS page. It can list and open files, but it cannot change or delete them.
+- The lock screen is part of the demo. It is not real protection.
+- Only install `.ipoexe` programs from people you trust.
+
+## Licence
+
+Copyright (C) 2026 Stuyou
+
+Stuyou OS is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. It comes with no warranty. See [LICENSE](LICENSE).
+
+The Stuyou name and logo are not covered by this licence. If you share your own version, please give it a different name and logo.

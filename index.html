@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<!-- Stuyou OS desktop demo. Licence: GPL-3.0-or-later -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stuyou OS</title>
+<link rel="icon" type="image/png" sizes="100x100" href="data:image/png;base64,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">
+<style>
+:root{--accent:#0b7a75;--on:#fff;--bg:#f6f3ec;--panel:#fffdf8;--ink:#17302f;--soft:#5b6f6d;--line:#d9d6ca;--hover:#e9e6db;--bar:rgba(250,247,239,.93);--shadow:0 18px 50px rgba(3,30,36,.35)}
+.dark{--bg:#12262b;--panel:#182f35;--ink:#e9f1ee;--soft:#9db4b2;--line:#2c464c;--hover:#24414a;--bar:rgba(14,32,37,.94)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden}
+body{font:14px/1.45 system-ui,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#06343d;user-select:none}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+#desk{position:fixed;inset:0 0 52px;background-size:cover;background-position:center}
+#wall{position:fixed;inset:0;background-size:cover;background-position:center}
+#icons{position:absolute;inset:14px auto 14px 14px;display:flex;flex-flow:column wrap;gap:6px;align-content:flex-start}
+.dicon{width:88px;padding:8px 4px;border-radius:8px;text-align:center;color:#fff;text-shadow:0 1px 3px #002a,0 0 8px #0028}
+.dicon:hover,.dicon:focus-visible{background:rgba(255,255,255,.2)}
+.dicon span{display:block;margin-top:5px;font-size:13px}
+.ico{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;color:#fff;flex:none;vertical-align:middle}
+.dicon .ico,.file .ico,#grid .ico{display:inline-grid;margin:0}.ico svg{width:58%;height:58%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico.pic{background:none;border-radius:0}.ico.pic img{width:100%;height:100%;object-fit:contain}.ico.s{width:30px;height:30px;border-radius:8px}.ico.xs{width:20px;height:20px;border-radius:5px}
+/* windows */
+.win{position:absolute;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(3,30,36,.25);overflow:hidden;min-width:260px;min-height:180px}
+.win.active{box-shadow:var(--shadow)}
+.win.max{border-radius:0;border:0}
+.tbar{display:flex;align-items:center;gap:8px;height:40px;padding-left:11px;background:var(--panel);flex:none;touch-action:none}
+.tbar b{flex:1;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.win:not(.active) .tbar b{color:var(--soft)}
+.tbar button{width:42px;height:40px;display:grid;place-items:center}
+.tbar button:hover{background:var(--hover)}.tbar button.x:hover{background:#c8402f;color:#fff}
+.tbar svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.6}
+.body{flex:1;min-height:0;display:flex;flex-direction:column;overflow:auto}
+.grip{position:absolute;right:0;bottom:0;width:18px;height:18px;cursor:nwse-resize;touch-action:none}
+.max .grip{display:none}
+#snap{position:absolute;background:rgba(255,255,255,.25);border:2px solid #fff;border-radius:12px;pointer-events:none}
+/* taskbar */
+#bar{position:fixed;inset:auto 0 0;height:52px;display:flex;align-items:center;gap:4px;padding:0 10px;background:var(--bar);border-top:1px solid var(--line);z-index:9000}
+#tasks{display:flex;gap:4px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.task,#start{position:relative;width:44px;height:44px;display:grid;place-items:center;border-radius:10px;flex:none}
+.task:hover,#start:hover,.task.on,#clock:hover{background:var(--hover)}
+.task.open::after{content:"";position:absolute;bottom:2px;width:6px;height:3px;border-radius:3px;background:var(--soft)}
+.task.on::after{width:18px;background:var(--accent)}
+.logo{width:28px;height:28px;color:var(--accent)}
+#clock{padding:4px 10px;border-radius:8px;text-align:right;font-size:12.5px;line-height:1.35;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* start */
+#menu{position:fixed;left:10px;bottom:62px;width:min(400px,calc(100vw - 20px));max-height:calc(100vh - 80px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px;z-index:9001}
+.field{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);user-select:text}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:14px 0}
+#grid button{padding:10px 2px;border-radius:10px;font-size:13px}#grid button:hover{background:var(--hover)}
+#grid span{display:block;margin-top:6px}
+#menu footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.btn{padding:7px 13px;border-radius:8px;border:1px solid var(--line);background:var(--panel)}
+.btn:hover{background:var(--hover)}.btn.pri{background:var(--accent);color:var(--on);border-color:transparent}
+.btn:disabled{opacity:.45;cursor:default}
+#ctx{position:fixed;min-width:180px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:5px;box-shadow:var(--shadow);z-index:9500}
+#ctx button{display:block;width:100%;text-align:left;padding:8px 11px;border-radius:6px}#ctx button:hover{background:var(--hover)}
+#dlg{border:1px solid var(--line);border-radius:14px;padding:20px;width:min(340px,90vw);margin:auto;background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
+#dlg::backdrop{background:rgba(3,25,30,.45)}
+#dlg p{margin-bottom:12px;font-weight:600}#dlg div{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+/* boot + lock */
+.cover{position:fixed;inset:0;z-index:9900;display:grid;place-items:center;text-align:center;color:#fff;width:100%}
+#boot{background:#06282f;transition:opacity .5s}
+#boot .spin{position:relative;display:inline-grid;place-items:center;width:128px;height:128px}#boot svg{position:absolute;inset:0;color:#fff}#boot .logo{width:92px;height:92px}#boot .ring{transform-origin:12px 12px;animation:spin 1.6s linear infinite}
+#boot p{margin-top:18px;font-size:20px;font-weight:600}
+@keyframes spin{to{transform:rotate(360deg)}}
+#lock{box-shadow:inset 0 0 0 100vmax rgba(3,30,40,.32);background-size:cover;background-position:center;z-index:9800;align-content:space-between;padding:12vh 20px 8vh;text-shadow:0 1px 10px rgba(0,30,40,.6)}
+#lock .t{font-size:clamp(64px,14vw,120px);line-height:1;font-weight:300;font-variant-numeric:tabular-nums}
+#lock .d{font-size:20px;margin-top:8px}#unlock{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:min(340px,88vw);margin:auto}#unlock .field{flex:1;min-width:0;text-shadow:none;color:#17302f;background:#fffdf8}#unlock .btn{text-shadow:none}#pwmsg{width:100%;min-height:22px}
+.sec{padding:14px 14px 0;font-size:14px;color:var(--soft);font-weight:600}.note{padding:4px 14px 12px;color:var(--soft);font-size:13px}.files.auto{flex:none;overflow:visible}
+/* apps */
+.tools{display:flex;gap:6px;padding:8px;border-bottom:1px solid var(--line);align-items:center;flex-wrap:wrap;flex:none}
+.tools .path{flex:1;color:var(--soft);min-width:80px;overflow:hidden;text-overflow:ellipsis}
+.split{display:flex;flex:1;min-height:0}
+.side{width:140px;border-right:1px solid var(--line);padding:8px;flex:none;overflow:auto}
+.side button{display:block;width:100%;text-align:left;padding:8px 10px;border-radius:7px}.side button:hover,.side .on{background:var(--hover)}
+.files{flex:1;padding:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;align-content:start;overflow:auto}
+.file{padding:10px 4px;border-radius:8px;overflow-wrap:anywhere;font-size:13px}.file:hover{background:var(--hover)}.file.sel{background:var(--hover);box-shadow:inset 0 0 0 2px var(--accent)}
+.file span{display:block;margin-top:6px}
+.empty{color:var(--soft);padding:24px;grid-column:1/-1;text-align:center}
+.edit{flex:1;border:0;padding:14px;resize:none;background:var(--panel);font:15px/1.6 ui-monospace,Consolas,monospace;outline:0;user-select:text}
+.calc{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:auto;grid-auto-rows:1fr;gap:6px;padding:10px}
+.calc output{grid-column:1/-1;text-align:right;font-size:32px;padding:12px 8px;overflow-x:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.calc button{background:var(--panel);border:1px solid var(--line);border-radius:9px;font-size:18px;min-height:42px}.calc button:hover{background:var(--hover)}.calc .eq{background:var(--accent);color:var(--on)}
+.term{flex:1;background:#081d22;color:#cfe9e4;padding:12px;font:14px/1.55 ui-monospace,Consolas,monospace;overflow:auto;user-select:text}
+.term pre{white-space:pre-wrap;font:inherit;overflow-wrap:anywhere}.term form{display:flex;gap:8px}.term input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff}.term label{color:#6fd6c9}
+.paint{flex:1;min-height:0;background:var(--hover);overflow:auto;padding:10px}.paint canvas{background:#fff;display:block;touch-action:none;cursor:crosshair}
+.sw{width:26px;height:26px;border-radius:50%;border:2px solid var(--line)}.sw.on{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--accent)}
+.set{padding:20px;display:grid;gap:22px}.set h3{font-size:15px;margin-bottom:9px}.row{display:flex;gap:10px;flex-wrap:wrap}
+.thumb{width:118px;height:72px;border-radius:9px;background-size:cover;background-position:center;border:2px solid var(--line)}.thumb.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.mines{margin:14px auto;display:grid;grid-template-columns:repeat(9,32px);gap:2px}
+.mines button{width:32px;height:32px;border-radius:5px;background:var(--accent);color:var(--on);font-weight:700}.mines .o{background:var(--panel);color:var(--ink);cursor:default}.mines .m{background:#c8402f;color:#fff}
+.about{padding:28px;text-align:center;margin:auto}.about .logo{width:72px;height:72px}.about h2{margin:10px 0 4px}.about p{color:var(--soft);max-width:36ch;margin:6px auto}
+.view{margin:auto;max-width:100%;max-height:100%}
+@media(max-width:600px){#tasks,#bar{gap:1px}#bar{padding:0 4px}.task,#start{width:40px}#clock{padding:4px;font-size:11px}.side{width:104px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="wall"></div>
+<main id="desk"><div id="icons"></div><div id="snap" hidden></div></main>
+<div id="menu" hidden>
+  <input class="field" id="find" placeholder="Search apps and files" aria-label="Search apps and files">
+  <div id="grid"></div>
+  <footer><b id="mname"></b><span><button class="btn" id="lockb">Lock</button> <button class="btn" id="restart">Restart</button></span></footer>
+</div>
+<nav id="bar" aria-label="Taskbar">
+  <button id="start" aria-label="Start menu" aria-expanded="false"></button>
+  <div id="tasks"></div><button id="clock" aria-label="Clock, open settings"></button>
+</nav>
+<div id="ctx" hidden></div>
+<dialog id="dlg"><form method="dialog"><p></p><input class="field" autocomplete="off"><div><button class="btn" value="" formnovalidate type="button">Cancel</button><button class="btn pri" value="ok">OK</button></div></form></dialog>
+<div id="lock" class="cover" role="dialog" aria-label="Lock screen" hidden><div><div class="t"></div><div class="d"></div></div><form id="unlock"><input id="pw" type="password" class="field" placeholder="Password" aria-label="Password" autocomplete="off"><button class="btn pri">Unlock</button><p id="pwmsg" role="alert"></p></form></div>
+<div id="boot" class="cover"><div><span class="spin"><svg viewBox="0 0 24 24"><path class="ring" d="M12 1.500a10.500 10.500 0 0 1 10.500 10.500" fill="none" stroke="currentColor" stroke-width="1.200" stroke-linecap="round"/></svg></span><p></p></div></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+// h('button.btn', {props}, ...children) builds an element safely
+function h(tag,props,...kids){const[t,...c]=tag.split('.');const e=document.createElement(t);e.className=c.join(' ');for(const k in props||{}){if(k==='style')e.setAttribute(k,props[k]);else if(k==='ariaLabel')e.setAttribute('aria-label',props[k]);else e[k]=props[k]}e.append(...kids.filter(x=>x!=null));return e}
+const LOGO='<img class="logo" alt="" draggable="false" src="'+document.querySelector('link[rel=icon]').href+'">';
+
+/* ---------- saved data ---------- */
+const DEF={pw:null,web:null,name:'Stuyou OS',accent:'#0b7a75',dark:false,wall:'atoll',
+ fs:{'/Desktop':null,'/Documents':null,'/Pictures':null,'/Apps':null,'/Bin':null,
+ '/Documents/Welcome.txt':'Welcome to your own operating system!\n\nThis is the design demo. Try these:\n- Drag a window to the left or right edge to snap it\n- Right-click the desktop\n- Open Settings to change the name, colour and wallpaper\n- Open Terminal and type: help\n',
+ '/Documents/Ideas.txt':'Ideas for my OS\n\n1. \n2. \n3. \n'}};
+let S;try{S={...structuredClone(DEF),...JSON.parse(localStorage.getItem('stuyou-os')||'{}')}}catch{S=structuredClone(DEF)}
+if(!('/Apps' in S.fs))S.fs['/Apps']=null;
+let warned=false;
+/* ---------- cloud saving with Supabase ----------
+   Off until you add your own Supabase address and publishable key here (see README.md).
+   This key is made to be public. Row Level Security in the database lets each person reach only their own row. */
+const SB={url:'',key:''};
+const CK='stuyou-os-cloud',PARTS=['name','accent','dark','wall','web','fs'];
+let C=null,cloudMsg='',busy=false,again=false,timer;
+const loadC=()=>{try{C=JSON.parse(localStorage.getItem(CK))}catch{}},keepC=()=>{try{C?localStorage.setItem(CK,JSON.stringify(C)):localStorage.removeItem(CK)}catch{}};loadC();
+const snap=()=>JSON.stringify(Object.fromEntries(PARTS.map(k=>[k,S[k]])));
+let lastSnap=snap();
+function cloudMark(){const n=snap();if(n===lastSnap)return;lastSnap=n;if(!C)return;C.dirty=true;keepC();say('Waiting to save...');clearTimeout(timer);timer=setTimeout(sync,1500)}
+function say(m){cloudMsg=m;const e=document.querySelector('.cloudmsg');if(e)e.textContent=m}
+async function api(path,o={},auth=true){const t=await fetch(SB.url+path,{...o,headers:{apikey:SB.key,'Content-Type':'application/json',...(auth?{Authorization:'Bearer '+C.access}:{}),...o.headers}});
+ const x=await t.text();let j=null;try{j=x?JSON.parse(x):null}catch{}
+ if(!t.ok)throw Object.assign(new Error(j?.msg||j?.error_description||j?.message||'Server error '+t.status),{status:t.status,code:j?.error_code||j?.code});return j}
+function session(j){C={...(C&&C.uid===j.user.id?C:{rev:null,dirty:false}),uid:j.user.id,email:j.user.email,access:j.access_token,refresh:j.refresh_token,exp:Date.now()+j.expires_in*1000};keepC()}
+async function freshToken(){if(C.exp-Date.now()>60000)return;try{session(await api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:C.refresh})},false))}catch(e){if(e.status>=400&&e.status<500&&e.status!==429)e.signin=true;throw e}}
+function takeCloud(d){for(const k of PARTS)if(k in d&&k!=='fs')S[k]=d[k];if(!S.web||!Array.isArray(S.web))S.web=null;if(!/^#[0-9a-f]{6}$/i.test(S.accent))S.accent=DEF.accent;S.name=String(S.name||DEF.name).slice(0,30);
+ const f={};for(const[k,v]of Object.entries(d.fs||{}))if(k.startsWith('/')&&(v===null||typeof v==='string'))f[k]=v;for(const k of ['/Desktop','/Documents','/Pictures','/Apps','/Bin'])f[k]=null;S.fs=f}
+// both sides changed: keep everything, and keep two copies when the same file is different
+function mergeCloud(d){const mine=S.fs;takeCloud(d);for(const[k,v]of Object.entries(mine)){if(!has(k))S.fs[k]=v;else if(S.fs[k]!==v&&v!==null)S.fs[fresh(dirOf(k),base(k))]=v}}
+async function sync(){if(busy){again=true;return}const was=C&&C.dirty;loadC();if(!C)return;if(was)C.dirty=true;busy=true;clearTimeout(timer);say('Saving...');const uid=C.uid;
+ try{await freshToken();const q='/rest/v1/os_saves?user_id=eq.'+uid;let done=false;
+  for(let n=0;n<4&&!done;n++){const row=(await api(q+'&select=rev'))[0];if(!C||C.uid!==uid)return;
+   if(row&&row.rev!==C.rev){const full=(await api(q+'&select=rev,data'))[0];if(!C||C.uid!==uid)return;if(!full)continue;
+    if(C.dirty||C.rev===null){mergeCloud(full.data);C.dirty=true}else takeCloud(full.data);C.rev=full.rev;lastSnap=snap();keepC();apply();drawIcons()}
+   if(row&&!C.dirty){done=true;break}
+   const sent=snap(),rev=(row?C.rev:0)+1,body=JSON.stringify({data:JSON.parse(sent),rev,updated_at:new Date().toISOString()});let ok;
+   try{ok=await api(row?q+'&rev=eq.'+C.rev+'&select=rev':'/rest/v1/os_saves?select=rev',{method:row?'PATCH':'POST',body,headers:{Prefer:'return=representation'}})}catch(e){if(e.code==='23505')continue;if(e.code==='23514'||e.status===413){e.message='Your files are too big for the cloud. The limit is about 5 MB. Delete some pictures, then empty the Bin.'}throw e}
+   if(!C||C.uid!==uid)return;if(ok&&ok.length){C.rev=rev;C.dirty=snap()!==sent;keepC();done=!C.dirty}}
+  say(done?'Saved to the cloud at '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'Still saving...');if(!done)again=true}
+ catch(e){if(C&&e.signin){C.expired=true;keepC();say('Please sign in again. Your files are safe on this computer.');wins.forEach(w=>w.id==='cloud'&&w.draw())}else say(e instanceof TypeError?'No internet. Your files are saved on this computer and will upload later.':'Not saved to the cloud: '+e.message)}
+ finally{busy=false;if(again){again=false;clearTimeout(timer);timer=setTimeout(sync,1500)}}}
+function save(){cloudMark();try{localStorage.setItem('stuyou-os',JSON.stringify(S))}catch{if(!warned){warned=true;ask('This browser could not save your changes. They will be lost when you close the page.',null)}}}
+
+/* ---------- password: only a scrambled version (salted hash) is stored ---------- */
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function hashPw(p,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);return salt+':'+hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:200000,salt:Uint8Array.from(salt.match(/../g),x=>parseInt(x,16))},k,256))}
+const makePw=p=>hashPw(p,hex(crypto.getRandomValues(new Uint8Array(16))));
+const checkPw=async p=>await hashPw(p,S.pw.split(':')[0])===S.pw;
+async function confirmPw(){if(!S.pw)return true;const p=await ask('Current password','','password');if(p===null)return false;if(await checkPw(p))return true;await ask('That password is wrong.',null);return false}
+
+/* ---------- shortcuts to real apps and websites ---------- */
+const WEB=[['Claude','https://claude.ai'],['Google','https://www.google.com'],['YouTube','https://www.youtube.com'],['Gmail','https://mail.google.com'],['WhatsApp','https://web.whatsapp.com'],['Telegram','https://web.telegram.org'],['GitHub','https://github.com'],['Vercel','https://vercel.com'],
+ ['Windows Settings','ms-settings:'],['Windows Calculator','ms-calculator:'],['Microsoft Store','ms-windows-store://home'],['VS Code','vscode://']];
+const web=()=>S.web||WEB,isSite=u=>/^https?:/i.test(u);
+function cleanUrl(u){u=u.trim();if(!u||/\s/.test(u)||/^(javascript|data|vbscript|file|blob|about):/i.test(u))return null;if(!/^[a-z][a-z0-9+.-]*:/i.test(u)||/^[^/:]+:\d+(\/|$)/.test(u))u='https://'+u;try{new URL(u);return u}catch{return null}}
+function launch(u){hideMenus();const a=h('a',{href:u,rel:'noopener noreferrer'});if(isSite(u))a.target='_blank';a.click()}
+function tile(n,s=''){let c=0;for(const x of n)c=(c*31+x.codePointAt(0))%360;return h('span.ico'+s,{style:`background:hsl(${c} 45% 36%);font-size:20px;font-weight:700`},[...n][0].toUpperCase())}
+
+/* ---------- real folders on this computer (read only) ---------- */
+const fromHandle=x=>x.kind==='directory'?{name:x.name,dir:true,kids:async()=>{const o=[];for await(const c of x.values())o.push(fromHandle(c));return o}}:{name:x.name,file:()=>x.getFile()};
+function fromList(fl){const root={name:'',dir:true,m:new Map};for(const f of fl){const parts=(f.webkitRelativePath||f.name).split('/');let d=root;parts.forEach((n,i)=>{if(i===parts.length-1)d.m.set(n,{name:n,file:async()=>f});else{if(!d.m.has(n))d.m.set(n,{name:n,dir:true,m:new Map});d=d.m.get(n)}})}
+ const fix=d=>{d.kids=async()=>[...d.m.values()];d.m.forEach(c=>c.dir&&fix(c))};fix(root);const only=[...root.m.values()];return only.length===1&&only[0].dir?only[0]:Object.assign(root,{name:'Chosen files'})}
+const pick=dir=>new Promise(r=>{const i=h('input',{type:'file',multiple:true,webkitdirectory:dir});i.onchange=()=>r(i.files.length?fromList(i.files):null);i.oncancel=()=>r(null);i.click()});
+const idb=(mode,fn)=>new Promise(r=>{try{const q=indexedDB.open('stuyou-os',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onerror=()=>r(null);q.onsuccess=()=>{const t=q.result.transaction('k',mode).objectStore('k'),x=fn(t);x.onsuccess=()=>r(x.result);x.onerror=()=>r(null)}}catch{r(null)}});
+const kindOf=(n,t='')=>/\.(png|jpe?g|gif|webp|svg|bmp|ico|avif)$/i.test(n)?'img':/\.(mp4|webm|mov|m4v)$/i.test(n)?'video':/\.(mp3|wav|ogg|m4a|flac|aac)$/i.test(n)?'audio':/\.pdf$/i.test(n)?'pdf':'';
+/* ---------- helper program (stuyou_os.py): real folders and programs ---------- */
+const HELP=window.STUYOU_TOKEN||null;let PROGS=[],progsReady=false,ROOTS=[];
+async function helper(q,raw){let t;try{t=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json','X-Stuyou-Token':HELP},body:JSON.stringify(q)})}catch{throw Error('The helper has stopped. Open "Start Stuyou OS.bat" again.')}
+ if(!t.ok)throw Error(t.status===403&&q.do==='folders'?'The helper was restarted. Refresh this page.':(await t.json()).error);return raw?t.blob():t.json()}
+const pcNode=(root,parts,name,dir)=>dir?{name,dir,kids:async()=>(await helper({do:'list',root,parts})).map(x=>pcNode(root,[...parts,x.name],x.name,x.dir))}:{name,run:()=>helper({do:'open',root,parts}),file:async()=>new File([await helper({do:'read',root,parts},true)],name)};
+const runs=n=>/\.(exe|lnk|msi|msix|appx|bat|cmd|com|scr|pif|ps1|vbs|vbe|js|jse|wsf|wsh|hta|reg|url|jar|py|pyw|cpl|msc|appref-ms|application|gadget|chm)$/i.test(n);
+const findVpn=()=>PROGS.find(p=>/proton ?vpn/i.test(p.name))||PROGS.find(p=>/\bvpn\b|nordvpn|surfshark|windscribe|mullvad|tunnelbear|cloudflare (warp|one)/i.test(p.name));
+async function runProg(p){hideMenus();try{await helper({do:'launch',id:p.id})}catch(e){ask(e.message,null)}}
+async function startHelper(){try{ROOTS=await helper({do:'folders'});for(const n of ['Desktop','Documents','Pictures'])if(ROOTS.includes(n))linked['/'+n]=pcNode(n,[],n,true);wins.forEach(w=>w.refresh&&w.refresh());PROGS=await helper({do:'programs'});progsReady=true;wins.forEach(w=>w.refresh&&w.refresh());if(!$('#menu').hidden)grid();if(S.vpnAuto&&findVpn())runProg(findVpn())}catch(e){progsReady=true;ask(e.message,null)}}
+const linked={}; // real folders shown inside Desktop, Documents and Pictures until the page is closed
+const realTile=(n,into)=>h('button.file',{title:n.name,onclick:()=>n.dir?into(n):openReal(n)},n.run&&/\.(exe|lnk|msi)$/i.test(n.name)?tile(n.name):ico(n.dir?'folder':isIpo(n.name)?'ipo':kindOf(n.name)?'viewer':'notes'),h('span',{textContent:n.name}));
+async function openReal(n){try{if(isIpo(n.name)){const f=await n.file();if(f.size>3e6)return ask('That program is too big. The limit is 3 MB.',null);return installIpo(await f.text())}
+ if(n.run&&(runs(n.name)||!kindOf(n.name)&&!/\.(txt|md|csv|json|log|ini|html?|css|xml|srt)$/i.test(n.name))){if(runs(n.name)&&!await ask(`Open "${n.name}"? Only open programs that you trust.`,null))return;return await n.run()}
+ const f=await n.file(),k=kindOf(f.name);if(k)return open_('media',{name:f.name,k,url:URL.createObjectURL(k==='pdf'?new Blob([f],{type:'application/pdf'}):f)});
+ if(f.size<3e6){const t=await f.text();if(!t.includes('\0'))return open_('notes',{name:f.name,text:t})}
+ ask(`"${f.name}" cannot be opened in this demo. It can open pictures, videos, music, PDFs and text.`,null)}catch(e){ask(n.run?e.message:'The browser could not read that file.',null)}}
+
+/* ---------- file system ---------- */
+const has=p=>p==='/'||Object.hasOwn(S.fs,p),isDir=p=>p==='/'||(has(p)&&S.fs[p]===null);
+const base=p=>p.split('/').pop(),dirOf=p=>p.slice(0,p.lastIndexOf('/'))||'/',join=(d,n)=>(d==='/'?'':d)+'/'+n;
+const list=d=>Object.keys(S.fs).filter(p=>dirOf(p)===d).sort((a,b)=>isDir(b)-isDir(a)||a.localeCompare(b));
+const SYS=['/Desktop','/Documents','/Pictures','/Apps','/Bin'];
+function fresh(d,n){let p=join(d,n),i=2;const m=n.match(/^(.*?)(\.[^.]+)?$/);while(has(p))p=join(d,`${m[1]} ${i++}${m[2]||''}`);return p}
+function changed(){save();wins.forEach(w=>w.refresh&&w.refresh());drawIcons()}
+function write(p,v){S.fs[p]=v;changed()}
+function move(a,b){for(const k of Object.keys(S.fs))if(k===a||k.startsWith(a+'/')){S.fs[b+k.slice(a.length)]=S.fs[k];delete S.fs[k]}changed()}
+function wipe(p){for(const k of Object.keys(S.fs))if(k===p||k.startsWith(p+'/'))delete S.fs[k];changed()}
+function bin(p){if(SYS.includes(p))return;if(p.startsWith('/Bin/'))wipe(p);else move(p,fresh('/Bin',base(p)))}
+const okName=n=>n&&!n.includes('/')&&n!=='.'&&n!=='..';
+/* ---------- .ipoexe: Stuyou OS programs ----------
+   A .ipoexe file is JSON text: {"ipoexe":1,"name":"...","html":"<!DOCTYPE html>..."} runs inside a window,
+   or {"ipoexe":1,"name":"...","program":"Microsoft Word"} opens an installed Windows program through the helper.
+   Programs run in a sandbox: they cannot reach your files, your account or the helper. */
+const isIpo=n=>/\.ipoexe$/i.test(n);
+function readIpo(t){let j;try{j=JSON.parse(t)}catch{}if(!j||j.ipoexe!==1||typeof j.name!=='string'||!j.name.trim()||(typeof j.html!=='string'&&typeof j.program!=='string'))return null;return{...j,name:j.name.trim().replace(/[\/\\]/g,'-').slice(0,40)}}
+const makeIpo=o=>JSON.stringify({ipoexe:1,...o});
+const BADIPO='This is not a working .ipoexe program. Renaming a file is not enough. Use App Maker to make one.';
+async function runIpo(p){const a=readIpo(S.fs[p]);if(!a)return ask(BADIPO,null);if(a.html!==undefined)return open_('ipo',{p,a});
+ if(!HELP)return ask('This one opens a Windows program. Start Stuyou OS with "Start Stuyou OS.bat" first.',null);
+ const x=PROGS.find(x=>x.name.toLowerCase()===a.program.toLowerCase());if(!x)return ask(`"${a.program}" was not found on this computer.`,null);if(await ask(`Open the Windows program "${x.name}"?`,null))runProg(x)}
+async function installIpo(t){const a=readIpo(t);if(!a)return ask(BADIPO,null);if(!await ask(`Install "${a.name}" in Stuyou OS? Only install programs that you trust.`,null))return;const p=fresh('/Apps',a.name+'.ipoexe');write(p,t);runIpo(p)}
+const pickFile=accept=>new Promise(r=>{const i=h('input',{type:'file',accept});i.onchange=()=>r(i.files[0]||null);i.oncancel=()=>r(null);i.click()});
+function download(name,text){const u=URL.createObjectURL(new Blob([text],{type:'application/octet-stream'}));h('a',{href:u,download:name}).click();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+// gives each program its own small saved storage, because the sandbox has none
+function ipoPage(html,data){const j=JSON.stringify(data).replace(/</g,'\\u003c');
+ const shim=`<script>(()=>{const mk=(d,keep)=>{const s=()=>keep&&parent.postMessage({ipoSave:d},'*');return{getItem:k=>Object.hasOwn(d,k)?d[k]:null,setItem(k,v){d[k]=String(v);s()},removeItem(k){delete d[k];s()},clear(){for(const k in d)delete d[k];s()},key:i=>Object.keys(d)[i]??null,get length(){return Object.keys(d).length}}};Object.defineProperty(window,'localStorage',{value:mk(${j},true)});Object.defineProperty(window,'sessionStorage',{value:mk({},false)})})()<\/script>`;
+ const m=html.match(/<head[^>]*>/i)||html.match(/<!doctype[^>]*>/i);return m?html.slice(0,m.index+m[0].length)+shim+html.slice(m.index+m[0].length):'<!DOCTYPE html>'+shim+html}
+function openFile(p){if(isDir(p))open_('files',p);else if(isIpo(p))runIpo(p);else if(S.fs[p].startsWith('data:image/'))open_('viewer',p);else open_('notes',p)}
+
+/* ---------- dialog: value=null means just OK/Cancel ---------- */
+function ask(text,value='',type='text'){return new Promise(r=>{const d=$('#dlg'),i=d.querySelector('input');i.type=type;d.querySelector('p').textContent=text;i.hidden=value===null;i.value=value||'';d.returnValue='';d.querySelector('button').onclick=()=>d.close('');d.onclose=()=>r(d.returnValue==='ok'?(value===null?true:type==='password'?i.value:i.value.trim()):null);if(d.open)d.close();d.showModal();if(value!==null)i.select()})}
+
+/* ---------- apps ---------- */
+const I={files:'<path d="M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',notes:'<path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/>',calc:'<path d="M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/>',term:'<path d="M4 6l6 6-6 6M12 19h8"/>',paint:'<path d="M4 20c0-3 1-5 4-5s3 5 0 5zM10 14L20 4M10 14l1 1"/>',mines:'<circle cx="12" cy="13" r="6"/><path d="M12 7V3M6 13H3M21 13h-3M7.500 8.500l-2-2M16.500 8.500l2-2"/>',settings:'<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/>',about:'<path d="M12 3a9 9 0 1 1-7.8 4.500"/><circle cx="12" cy="12" r="2.500"/>',viewer:'<path d="M3 5h18v14H3zM3 16l5-5 5 5 3-3 5 5"/>',folder:'',pc:'<path d="M3 5h18v11H3zM9 20h6M12 16v4"/>',apps:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM17 14v6M14 17h6"/>'};I.ipo='<path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/>';I.maker='<path d="M14 6a4 4 0 0 0 5 5l-9 9-4-4 9-9zM5 4v4M3 6h4"/>';I.vpn='<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4"/>';I.cloud='<path d="M7 18a4 4 0 0 1-.500-8A6 6 0 0 1 18 9.500a4.300 4.300 0 0 1-.500 8.500zM12 16v-5M10 13l2-2 2 2"/>';I.media=I.viewer;I.folder=I.files;I.bin='<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>';
+const COL={vpn:'#4b5fa8',ipo:'#0f6b66',maker:'#9a5b1c',cloud:'#2a7f9e',pc:'#2f62b5',apps:'#a8456b',media:'#3d8a4f',files:'#c4872a',folder:'#c4872a',notes:'#3a73b8',calc:'#54636b',term:'#10272d',paint:'#c2503f',mines:'#7a4fa3',settings:'#0b7a75',about:'#14606e',viewer:'#3d8a4f',bin:'#6d7a7c'};
+function ico(k,s=''){const e=h('span.ico'+(s?'.'+s:''),{style:'background:'+COL[k]});e.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;return e}
+// a .ipoexe can carry its own picture: "icon":"data:image/png;base64,..."
+function ipoIco(a,z=''){if(!a||typeof a.icon!=='string'||a.icon.length>400000||!/^data:image\/(png|jpeg|webp|gif|x-icon);base64,[\w+\/=]+$/.test(a.icon))return ico('ipo',z);return h('span.ico.pic'+(z?'.'+z:''),{},h('img',{src:a.icon,alt:'',draggable:false}))}
+const fIco=(p,z)=>fileIco(p)==='ipo'?ipoIco(readIpo(S.fs[p]),z):ico(fileIco(p),z);
+const fileIco=p=>p==='/Bin'?'bin':isIpo(p)&&!isDir(p)?'ipo':isDir(p)?'folder':S.fs[p].startsWith('data:image/')?'viewer':'notes';
+
+const APPS={
+pc:{t:'My computer',w:720,h:460,run(w,b){let trail=[],old=null,turn=0;const path=h('span.path'),g=h('div.files');
+ const start=n=>{if(n){trail=[n];show()}};
+ const folder=async()=>{if(window.showDirectoryPicker){try{const x=await showDirectoryPicker();idb('readwrite',t=>t.put(x,'dir'));return start(fromHandle(x))}catch(e){if(e.name==='AbortError')return}}start(await pick(true))};
+ const up=h('button.btn',{textContent:'Up',onclick:()=>{trail.pop();show()}});
+ b.append(h('div.tools',{},up,path,h('button.btn.pri',{textContent:'Choose folder',onclick:folder}),h('button.btn',{textContent:'Choose files',onclick:async()=>start(await pick(false))})),g);
+ async function show(){const me=++turn;up.disabled=!trail.length;path.textContent=trail.map(x=>x.name).join(' / ');w.title(trail.at(-1)?.name||'My computer');
+  if(!trail.length&&HELP){g.replaceChildren(...ROOTS.map(n=>realTile(pcNode(n,[],n,true),d=>{trail.push(d);show()})));return}
+  if(!trail.length){g.replaceChildren(h('div.empty',{},h('p',{textContent:'Press "Choose folder" and pick a real folder on this computer. You can look at your files here. This demo cannot change or delete them.'}),old?h('button.btn',{style:'margin-top:14px',textContent:`Open "${old.name}" again`,onclick:async()=>{try{if(await old.requestPermission({mode:'read'})==='granted')start(fromHandle(old))}catch{ask('That folder could not be opened. Choose it again.',null)}}}):null));return}
+  g.replaceChildren(h('p.empty',{textContent:'Loading...'}));let k;try{k=await trail.at(-1).kids()}catch{if(me===turn)g.replaceChildren(h('p.empty',{textContent:'The browser could not read this folder.'}));return}
+  if(me!==turn)return;k.sort((x,y)=>!!y.dir-!!x.dir||x.name.localeCompare(y.name,undefined,{numeric:true}));
+  g.replaceChildren(...k.slice(0,1000).map(n=>realTile(n,d=>{trail.push(d);show()})),...(k.length>1000?[h('p.empty',{textContent:`Showing the first 1000 of ${k.length} items.`})]:k.length?[]:[h('p.empty',{textContent:'This folder is empty.'})]))}
+ if(HELP)w.refresh=()=>{if(!trail.length)show()};
+ show();if(!HELP)idb('readonly',t=>t.get('dir')).then(x=>{if(x&&x.requestPermission){old=x;if(!trail.length)show()}})}},
+apps:{t:'My apps',w:620,h:500,run(w,b){let edit=false;w.refresh=()=>{const sec=(t,note,f)=>{const l=web().filter(([,u])=>f(u));return l.length?[h('h3.sec',{textContent:t}),h('div.files.auto',{},...l.map(x=>h('button.file',{title:x[1],onclick:()=>{if(edit){S.web=web().filter(y=>y!==x);changed()}else launch(x[1])}},tile(x[0]),h('span',{textContent:(edit?'Remove ':'')+x[0]})))),h('p.note',{textContent:note})]:[]};
+ b.replaceChildren(h('div.tools',{},h('span.path',{textContent:edit?'Click an app to remove it':'Click an app to open it'}),h('button.btn',{textContent:edit?'Done':'Remove apps',onclick:()=>{edit=!edit;w.refresh()}}),h('button.btn.pri',{textContent:'Add app',onclick:async()=>{const n=await ask('App name');if(!n)return;const a=await ask('Address, for example canva.com');if(a===null)return;const u=cleanUrl(a);if(!u)return ask('That address does not work. Try one like canva.com',null);S.web=[...web(),[n.slice(0,30),u]];changed()}})),
+ h('h3.sec',{textContent:'Stuyou programs (.ipoexe)'}),h('div.files.auto',{},...list('/Apps').filter(isIpo).map(p=>h('button.file',{onclick:()=>{if(edit)bin(p);else runIpo(p)}},fIco(p),h('span',{textContent:(edit?'Remove ':'')+base(p).slice(0,-7)}))),h('button.file',{onclick:async()=>{const f=await pickFile('.ipoexe');if(f)openReal({name:f.name,file:async()=>f})}},tile('+'),h('span',{textContent:'Install .ipoexe'}))),
+ ...sec('Websites','These open in a new browser tab.',isSite),...(HELP?[h('h3.sec',{textContent:'Programs on this computer'}),PROGS.length?h('div.files.auto',{},...PROGS.map(p=>h('button.file',{onclick:()=>runProg(p)},tile(p.name),h('span',{textContent:p.name})))):h('p.note',{textContent:progsReady?'No programs were found.':'Looking for your programs...'})]:[...sec('Programs on this computer','Your browser asks before it opens these. If a program is not installed, nothing happens.',u=>!isSite(u)),h('p.note',{textContent:'To see all your programs here, open Stuyou OS with "Start Stuyou OS.bat".'})]))};w.refresh()}},
+cloud:{t:'Cloud',w:420,h:400,run(w,b){w.draw=()=>{const box=h('div.set'),msg=h('p.cloudmsg',{role:'status',textContent:cloudMsg});msg.setAttribute('role','status');
+ if(C&&!C.expired){const out=async clear=>{if(busy)return say('Still saving. Try again in a moment.');if(C.dirty){await sync();if(clear&&C&&C.dirty)return}
+   if(clear&&!await ask('Remove your files from this computer? They stay saved in the cloud.',null))return;
+   if(!C)return;api('/auth/v1/logout?scope=local',{method:'POST'}).catch(()=>{});C=null;keepC();cloudMsg='';if(clear){const pw=S.pw;S=structuredClone(DEF);S.pw=pw;lastSnap=snap();apply();changed()}w.draw()};
+  box.append(h('section',{},h('h3',{textContent:'Signed in'}),h('p',{textContent:C.email})),msg,h('div.row',{},h('button.btn.pri',{textContent:'Save now',onclick:sync}),h('button.btn',{textContent:'Sign out',onclick:()=>out(false)}),h('button.btn',{textContent:'Sign out and clear this computer',onclick:()=>out(true)})),h('p',{style:'color:var(--soft)',textContent:'Your notes, drawings, folders, app shortcuts and look are saved by themselves. Your lock screen password and the real files in My computer are not uploaded.'}))}
+ else{const em=h('input.field',{type:'email',required:true,placeholder:'Email',ariaLabel:'Email',autocomplete:'username',value:C?.email||''}),pw=h('input.field',{type:'password',required:true,minLength:8,placeholder:'Password (8 or more characters)',ariaLabel:'Password',autocomplete:'current-password'}),bs=[h('button.btn.pri',{textContent:'Sign in',value:'in'}),h('button.btn',{textContent:'Create account',value:'up'})];
+  box.append(h('p',{textContent:'Sign in to save your things online and open them on another computer.'}),h('form',{style:'display:grid;gap:10px',onsubmit:async e=>{e.preventDefault();const up=e.submitter&&e.submitter.value==='up';bs.forEach(x=>x.disabled=true);say('Please wait...');
+   try{const j=await api(up?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:em.value.trim(),password:pw.value})},false);
+    if(!j.access_token){say((j.identities&&!j.identities.length)?'This email already has an account. Press Sign in.':'Check your email and press the link in it. Then come back here and press Sign in.')}
+    else{session(j);delete C.expired;keepC();w.draw();sync();return}}
+   catch(x){say(x instanceof TypeError?'No internet, or the server could not be reached.':x.code==='invalid_credentials'?'Wrong email or password.':x.code==='email_not_confirmed'?'Press the link in your email first, then sign in.':x.code==='user_already_exists'?'This email already has an account. Press Sign in.':x.message)}
+   bs.forEach(x=>x.disabled=false)}},em,pw,h('div.row',{},...bs)),msg)}
+ b.replaceChildren(box)};w.draw()}},
+ipo:{t:'Program',w:560,h:460,hide:1,run(w,b,{p,a}){w.title(a.name);const key='stuyou-ipo:'+base(p);let d={};try{d=JSON.parse(localStorage.getItem(key))||{}}catch{}
+ const f=h('iframe',{title:a.name,style:'flex:1;border:0;width:100%;background:#fff'});f.setAttribute('sandbox','allow-scripts allow-forms allow-modals allow-popups');f.srcdoc=ipoPage(a.html,d);
+ const on=e=>{if(e.source===f.contentWindow&&e.data&&typeof e.data.ipoOpen==='string'){if(isSite(e.data.ipoOpen)&&(!navigator.userActivation||navigator.userActivation.isActive))launch(e.data.ipoOpen);return}
+  if(e.source===f.contentWindow&&e.data&&typeof e.data.ipoSave==='object'){const t=JSON.stringify(e.data.ipoSave);if(t.length<1e6)try{localStorage.setItem(key,t)}catch{}}};addEventListener('message',on);w.done=()=>removeEventListener('message',on);b.append(f)}},
+maker:{t:'App Maker',w:560,h:520,run(w,b){let made=null;const name=h('input.field',{placeholder:'Program name, for example My Game',maxLength:40,ariaLabel:'Program name'}),code=h('textarea.field',{placeholder:'Paste HTML code here, or press "Choose HTML file"',spellcheck:false,ariaLabel:'HTML code',style:'height:150px;resize:vertical;font-family:ui-monospace,Consolas,monospace'}),msg=h('p',{});msg.setAttribute('role','status');
+ const dl=h('button.btn',{textContent:'Download .ipoexe',disabled:true,onclick:()=>download(base(made),S.fs[made])});
+ const done=o=>{const n=readIpo(makeIpo(o)).name,t=makeIpo({...o,name:n});if(t.length>3e6)return msg.textContent='That is too big. The limit is 3 MB.';made=fresh('/Apps',n+'.ipoexe');write(made,t);dl.disabled=false;msg.textContent=`Made "${base(made)}". It is in Files, in the Apps folder.`;return true};
+ const need=()=>{if(name.value.trim())return true;msg.textContent='Type a program name first.';name.focus()};
+ const list=h('select.field',{ariaLabel:'Windows program'}),sec=h('section');w.refresh=()=>{if(list.options.length!==PROGS.length){list.replaceChildren(...PROGS.map(p=>h('option',{textContent:p.name})))}
+  if(!sec.firstChild)sec.append(h('h3',{textContent:'Or make a shortcut to a Windows program'}),...(HELP?[h('div',{style:'display:grid;gap:10px;justify-items:start'},list,h('button.btn',{textContent:'Make shortcut',onclick:()=>{if(list.value)done({name:list.value,program:list.value})}}))]:[h('p',{style:'color:var(--soft)',textContent:'Start Stuyou OS with "Start Stuyou OS.bat" to use this.'})]))};
+ b.append(h('div.set',{},h('section',{style:'display:grid;gap:10px'},h('h3',{textContent:'Make a program that runs inside Stuyou OS',style:'margin:0'}),name,code,h('div.row',{},h('button.btn',{textContent:'Choose HTML file',onclick:async()=>{const f=await pickFile('.html,.htm');if(!f)return;if(f.size>3e6)return msg.textContent='That is too big. The limit is 3 MB.';code.value=await f.text();if(!name.value)name.value=(code.value.match(/<title[^>]*>([^<]*)/i)?.[1].trim()||f.name.replace(/\.html?$/i,'')).slice(0,40);msg.textContent='Ready. Press "Make .ipoexe".'}}),h('button.btn.pri',{textContent:'Make .ipoexe',onclick:()=>{if(!need())return;if(!code.value.trim())return msg.textContent='Add some HTML code first.';if(done({name:name.value,html:code.value}))runIpo(made)}}),dl),msg),sec));w.refresh()}},
+vpn:{t:'VPN',w:440,h:410,run(w,b){w.refresh=()=>{const p=findVpn(),c=h('input',{type:'checkbox',checked:!!S.vpnAuto,onchange(){S.vpnAuto=c.checked;save()}});
+ b.replaceChildren(h('div.set',{},!HELP?h('p',{textContent:'Start Stuyou OS with "Start Stuyou OS.bat" to use your VPN from here.'}):!progsReady?h('p',{textContent:'Looking for a VPN on this computer...'}):p?h('section',{style:'display:grid;gap:12px;justify-items:start'},h('h3',{style:'margin:0',textContent:p.name+' is installed'}),h('p',{textContent:'Open it, then press its Connect button. Proton VPN picks the fastest server for you.'}),h('button.btn.pri',{textContent:'Open '+p.name,onclick:()=>runProg(p)}),h('label',{style:'display:flex;gap:8px;align-items:center'},c,'Open it every time Stuyou OS starts')):h('section',{style:'display:grid;gap:12px;justify-items:start'},h('h3',{style:'margin:0',textContent:'No VPN found on this computer'}),h('p',{textContent:'Proton VPN has a free plan and connects to the fastest server by itself. Install it, then start Stuyou OS again.'}),h('button.btn.pri',{textContent:'Get Proton VPN',onclick:()=>launch('https://protonvpn.com/download-windows')})),
+ h('section',{},h('h3',{textContent:'Is it working?'}),h('p',{style:'margin-bottom:10px;color:var(--soft)',textContent:'This page shows the country that websites see. It should change after you connect.'}),h('button.btn',{textContent:'Check my location',onclick:()=>launch('https://ip.me')}))))};w.refresh()}},
+media:{t:'Viewer',w:720,h:500,hide:1,run(w,b,f){w.title(f.name);b.append(f.k==='img'?h('img.view',{src:f.url,alt:f.name}):f.k==='pdf'?h('iframe',{src:f.url,title:f.name,style:'flex:1;border:0;width:100%'}):h(f.k+'.view',{src:f.url,controls:true}));w.done=()=>URL.revokeObjectURL(f.url)}},
+files:{t:'Files',w:640,h:420,run(w,b,arg){let cur=arg||'/Documents',sel=null,rt=[],turn=0;
+ const path=h('span.path'),grid=h('div.files.auto'),ban=h('div'),warn=h('p',{style:'flex:none;padding:9px 12px;border-top:1px solid var(--line);background:var(--panel);font-size:13px'}),side=h('div.side');
+ const go=p=>{cur=p;sel=null;rt=[];w.refresh()};
+ const up=h('button.btn',{textContent:'Up',onclick:()=>{if(rt.length){rt.pop();w.refresh()}else go(dirOf(cur))}});
+ const ren=h('button.btn',{textContent:'Rename',onclick:async()=>{const p=sel,n=await ask('New name',base(p));if(okName(n)&&n!==base(p)&&has(p))move(p,fresh(dirOf(p),n))}});
+ const del=h('button.btn',{textContent:'Delete',onclick:async()=>{const p=sel;if(p.startsWith('/Bin/')&&!await ask(`Delete "${base(p)}" forever?`,null))return;sel=null;bin(p)}});
+ const nf=h('button.btn',{textContent:'New folder',onclick:async()=>{const n=await ask('Folder name','New folder');if(okName(n))write(fresh(cur,n),null)}});
+ b.append(h('div.tools',{},up,path,nf,ren,del),h('div.split',{},side,h('div',{style:'flex:1;min-width:0;overflow:auto'},ban,grid)),warn);
+ w.refresh=async()=>{const me=++turn;warn.replaceChildren(h('b',{textContent:C&&!C.expired?'Saved in your Cloud account. ':'Files here can disappear. '}),C&&!C.expired?'You can get these files back by signing in again.':'They are saved only in this browser. You lose them if you clear its data or close a private window. Do not keep your only copy here.');if(!isDir(cur))cur='/Documents';if(sel&&!has(sel))sel=null;path.textContent=(cur==='/'?'All files':cur.slice(1))+rt.map(x=>' / '+x.name).join('');w.title(rt.length?rt.at(-1).name:cur==='/'?'Files':base(cur));up.disabled=cur==='/';nf.disabled=rt.length>0;ren.disabled=del.disabled=!sel||SYS.includes(sel);
+  side.replaceChildren(...['/',...SYS].map(p=>h('button'+(p===cur?'.on':''),{textContent:p==='/'?'All files':base(p),onclick:()=>go(p)})),h('button',{textContent:'My computer',onclick:()=>open_('pc')}));
+  const can=['/Desktop','/Documents','/Pictures'].includes(cur),lk=linked[cur],nm=base(cur);
+  const choose=async()=>{const at=cur,n=await pick(true);if(n){linked[at]=n;wins.forEach(x=>x.id==='files'&&x.refresh())}};
+  ban.replaceChildren(...(HELP&&lk||!can||rt.length?[]:[h('div.tools',{},h('span.path',{style:'white-space:normal',textContent:lk?`Showing your real folder "${lk.name}". You can look, but not change it. It disappears from here when you refresh the page, but stays safe on your computer.`:`Your real ${nm} files are not connected yet.`}),h('button.btn'+(lk?'':'.pri'),{textContent:lk?'Choose again':'Show my real '+nm,onclick:choose}),lk?h('button.btn',{textContent:'Hide',onclick:()=>{delete linked[cur];w.refresh()}}):null)]));
+  let real=[];const src=rt.at(-1)||(can&&lk);if(src){try{real=[...await src.kids()]}catch(e){if(me!==turn)return;real=[];ban.replaceChildren(h('p.note',{textContent:e.message}))}if(me!==turn)return;real=real.sort((x,y)=>!!y.dir-!!x.dir||x.name.localeCompare(y.name,undefined,{numeric:true}))}
+  const l=rt.length?[]:list(cur);grid.replaceChildren(...l.map(p=>{const e=h('button.file'+(p===sel?'.sel':''),{},fIco(p),h('span',{textContent:base(p)}));
+   e.onclick=()=>{if(sel===p||matchMedia('(pointer:coarse)').matches&&sel===p){isDir(p)?go(p):openFile(p)}else{sel=p;w.refresh()}};
+   e.onkeydown=k=>{if(k.key==='Enter'){k.preventDefault();isDir(p)?go(p):openFile(p)}};return e}),...real.slice(0,1000).map(n=>realTile(n,d=>{rt.push(d);sel=null;w.refresh()})),...(real.length>1000?[h('p.empty',{textContent:`Showing the first 1000 of ${real.length} items.`})]:[]),...(l.length||real.length?[]:[h('p.empty',{textContent:cur==='/Bin'?'The Bin is empty.':'This folder is empty.'})]))};w.refresh()}},
+notes:{t:'Notes',w:560,h:420,run(w,b,arg){const real=arg&&arg.text!==undefined?arg:null;let p=real?null:arg||null,dirty=false;const ta=h('textarea.edit',{value:real?real.text:p?S.fs[p]:'',spellcheck:false,ariaLabel:'Note text'});
+ const name=()=>w.title((dirty?'• ':'')+(p?base(p):real?real.name:'Untitled')+' - Notes');
+ const sv=async()=>{if(!p||!has(p)){let n=await ask(real?'Save a copy in Documents as':'Save in Documents as',real?real.name:'Note.txt');if(!okName(n))return false;if(!/\.\w+$/.test(n))n+='.txt';p=fresh('/Documents',n)}dirty=false;write(p,ta.value);name();return true};
+ ta.oninput=()=>{dirty=true;name()};ta.onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();sv()}};
+ b.append(h('div.tools',{},h('button.btn.pri',{textContent:real?'Save a copy':'Save',onclick:sv}),h('button.btn',{textContent:'New note',onclick:()=>open_('notes')})),ta);
+ w.refresh=()=>{if(!dirty&&p&&has(p)&&!isDir(p)&&ta.value!==S.fs[p])ta.value=S.fs[p]};w.canClose=async()=>!dirty||await ask('Close without saving your changes?',null);name();ta.focus()}},
+calc:{t:'Calculator',w:300,h:430,run(w,b){let s='';const out=h('output',{textContent:'0'});
+ const press=k=>{if(k==='C')s='';else if(k==='⌫')s=s==='Error'?'':s.slice(0,-1);else if(k==='='){if(s)try{s=String(+calc(s).toPrecision(12))}catch{s='Error'}}else s=(s==='Error'?'':s)+k;out.textContent=s||'0';out.scrollLeft=1e6};
+ const g=h('div.calc',{tabIndex:0},out,...['C','(',')','÷','7','8','9','×','4','5','6','-','1','2','3','+','0','.','⌫','='].map(k=>h('button'+(k==='='?'.eq':''),{textContent:k,onclick:()=>press(k)})));
+ w.el.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey)return;const k={'*':'×','/':'÷',Enter:'=',Backspace:'⌫',Escape:'C'}[e.key]||e.key;if(/^[-+×÷=⌫C().\d]$/.test(k)){e.preventDefault();press(k)}});b.append(g);g.focus()}},
+term:{t:'Terminal',w:600,h:380,run(w,b){let cwd='/Documents',hist=[],hi=0;const inp=h('input',{autocomplete:'off',spellcheck:false,ariaLabel:'Command'}),lab=h('label'),f=h('form',{},lab,inp),box=h('div.term',{},f);
+ const say=t=>{f.before(h('pre',{textContent:t}));box.scrollTop=1e6},pr=()=>lab.textContent=cwd+' $';
+ const abs=a=>{const o=[];for(const x of(a.startsWith('/')?a:join(cwd,a)).split('/')){if(x==='..')o.pop();else if(x&&x!=='.')o.push(x)}return'/'+o.join('/')};
+ const parentOk=p=>isDir(dirOf(p))&&okName(base(p));
+ const C={help:()=>'Commands:\n  ls            show files\n  cd FOLDER     go to a folder (cd .. goes up)\n  cat FILE      read a file\n  echo TEXT     print text (echo hi > a.txt saves it)\n  mkdir NAME    make a folder\n  touch NAME    make an empty file\n  rm NAME       move to the Bin\n  open NAME     open a file or app\n  date, about, clear',
+  ls:a=>{const p=a?abs(a):cwd;return isDir(p)?list(p).map(x=>base(x)+(isDir(x)?'/':'')).join('\n')||'(empty)':'No such folder: '+a},
+  cd:a=>{const p=abs(a||'/');if(!isDir(p))return'No such folder: '+a;cwd=p;pr()},
+  cat:a=>{const p=abs(a);return!a||!has(p)||isDir(p)?'No such file: '+a:S.fs[p].startsWith('data:image/')?'That is a picture. Try: open '+a:S.fs[p]},
+  echo:a=>{const m=a.match(/^(.*?)\s*>\s*(.+)$/);if(!m)return a;const p=abs(m[2]);if(!parentOk(p)||isDir(p))return'Cannot save there';write(p,m[1]+'\n')},
+  mkdir:a=>{const p=abs(a);if(!a||!parentOk(p))return'Give a valid folder name';if(has(p))return'Already exists';write(p,null)},
+  touch:a=>{const p=abs(a);if(!a||!parentOk(p))return'Give a valid file name';if(!has(p))write(p,'')},
+  rm:a=>{const p=abs(a);if(!a||!has(p)||p==='/')return'No such file: '+a;if(SYS.includes(p))return'That is a system folder';if(p.startsWith('/Bin/'))return'Already in the Bin';if(cwd===p||cwd.startsWith(p+'/'))return'You are inside that folder. Use cd .. first';bin(p)},
+  open:a=>{const p=abs(a);if(a&&has(p))return void openFile(p);const k=Object.keys(APPS).find(k=>!APPS[k].hide&&(k===a.toLowerCase()||APPS[k].t.toLowerCase()===a.toLowerCase()));if(k)return void open_(k);return'Nothing called: '+a},
+  date:()=>new Date().toString(),about:()=>S.name+'\nVersion 0.1 (design demo)\nLicence: GPL-3.0'};
+ f.onsubmit=e=>{e.preventDefault();const l=inp.value.trim();inp.value='';say(lab.textContent+' '+l);if(!l)return;hist.push(l);hi=hist.length;const[c]=l.split(/\s+/),a=l.slice(c.length).trim();if(c==='clear'){box.querySelectorAll('pre').forEach(x=>x.remove());return}const r=Object.hasOwn(C,c)?C[c](a):`Unknown command: ${c}. Type help.`;if(r)say(r)};
+ inp.onkeydown=e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();hi=Math.max(0,Math.min(hist.length,hi+(e.key==='ArrowUp'?-1:1)));inp.value=hist[hi]||''}};
+ box.onclick=()=>{if(!String(getSelection()))inp.focus()};b.append(box);pr();say(S.name+' terminal. Type help to see the commands.');inp.focus()}},
+paint:{t:'Paint',w:680,h:500,run(w,b){const c=h('canvas',{width:640,height:380}),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,640,380);x.lineCap=x.lineJoin='round';let col='#17302f',dirty=false,last=null;
+ const size=h('input',{type:'range',min:1,max:40,value:5,ariaLabel:'Brush size'});const sws=[['#17302f','Ink'],['#c2503f','Coral'],['#e0a032','Yellow'],['#3d8a4f','Green'],['#1c8fa8','Blue'],['#7a4fa3','Purple'],['#ffffff','Eraser']].map(([v,n])=>h('button.sw'+(v===col?'.on':''),{style:'background:'+v,title:n,ariaLabel:n,onclick(){col=v;sws.forEach(s=>s.classList.toggle('on',s===this))}}));
+ const pt=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};const line=e=>{const p=pt(e);x.strokeStyle=col;x.lineWidth=size.value;x.beginPath();x.moveTo(...last);x.lineTo(...p);x.stroke();last=p;dirty=true};
+ c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);last=pt(e);line(e)};c.onpointermove=e=>last&&line(e);c.onpointerup=c.onpointercancel=()=>last=null;
+ b.append(h('div.tools',{},...sws,size,h('button.btn',{textContent:'Clear',onclick:()=>{x.fillStyle='#fff';x.fillRect(0,0,640,380)}}),h('button.btn.pri',{textContent:'Save',onclick:async()=>{let n=await ask('Save in Pictures as','Drawing.png');if(!okName(n))return;if(!/\.png$/i.test(n))n+='.png';write(fresh('/Pictures',n),c.toDataURL());dirty=false}})),h('div.paint',{},c));
+ w.canClose=async()=>!dirty||await ask('Close without saving your drawing?',null)}},
+mines:{t:'Reef Mines',w:350,h:450,run(w,b){const info=h('span.path'),g=h('div.mines');let m,seen,flag,over,mode=false;
+ const near=i=>{const r=i/9|0,c=i%9,o=[];for(let y=r-1;y<=r+1;y++)for(let x=c-1;x<=c+1;x++)if(y>=0&&y<9&&x>=0&&x<9&&(y!==r||x!==c))o.push(y*9+x);return o};
+ const fl=h('button.btn',{textContent:'Flag: off',onclick:()=>{mode=!mode;fl.textContent='Flag: '+(mode?'on':'off')}});
+ const mark=i=>{if(over||seen.has(i))return;flag.has(i)?flag.delete(i):flag.add(i);draw()};
+ const hit=i=>{if(over||seen.has(i))return;if(mode)return mark(i);if(flag.has(i))return;if(!m){m=new Set;while(m.size<10){const r=Math.random()*81|0;if(r!==i&&!near(i).includes(r))m.add(r)}}
+  if(m.has(i)){over='You hit a mine'}else{const q=[i];while(q.length){const k=q.pop();if(seen.has(k))continue;seen.add(k);flag.delete(k);if(!near(k).some(n=>m.has(n)))q.push(...near(k))}if(seen.size===71)over='You cleared the reef!'}draw()};
+ const cells=[...Array(81)].map((_,i)=>h('button',{onclick:()=>hit(i),oncontextmenu:e=>{e.preventDefault();e.stopPropagation();mark(i)}}));g.append(...cells);
+ const draw=()=>{info.textContent=over||`Mines left: ${10-flag.size}`;cells.forEach((c,i)=>{const n=seen.has(i)?near(i).filter(k=>m.has(k)).length:0,boom=over&&m.has(i);c.className=boom?'m':seen.has(i)?'o':'';c.textContent=boom?'✱':flag.has(i)?'⚑':n||'';c.setAttribute('aria-label',`Row ${(i/9|0)+1} column ${i%9+1} ${c.textContent||(seen.has(i)?'clear':'hidden')}`)})};
+ const reset=()=>{m=null;seen=new Set;flag=new Set;over='';draw()};b.append(h('div.tools',{},info,fl,h('button.btn',{textContent:'New game',onclick:reset})),g);reset()}},
+settings:{t:'Settings',w:560,h:520,run(w,b){const s=h('div.set');b.append(s);const draw=()=>{const name=h('input.field',{value:S.name,maxLength:30,ariaLabel:'OS name',style:'max-width:260px'});
+ s.replaceChildren(h('section',{},h('h3',{textContent:'OS name'}),h('form.row',{onsubmit(e){e.preventDefault();S.name=name.value.trim()||DEF.name;apply()}},name,h('button.btn.pri',{textContent:'Change name'}))),
+ h('section',{},h('h3',{textContent:'Wallpaper'}),h('div.row',{},...Object.keys(WALLS).map(k=>h('button.thumb'+(S.wall===k?'.on':''),{style:`background-image:${WALLS[k]}`,title:WN[k],ariaLabel:WN[k],onclick(){S.wall=k;apply();draw()}})))),
+ h('section',{},h('h3',{textContent:'Accent colour'}),h('div.row',{},...[['#0b7a75','Lagoon'],['#b8452f','Coral'],['#2f62b5','Ocean'],['#7a4fa3','Urchin'],['#8a5a12','Coconut']].map(([v,n])=>h('button.sw'+(S.accent===v?'.on':''),{style:'background:'+v,title:n,ariaLabel:n,onclick(){S.accent=v;apply();draw()}})))),
+ h('section',{},h('h3',{textContent:'Mode'}),h('div.row',{},h('button.btn'+(S.dark?'':'.pri'),{textContent:'Light',onclick(){S.dark=false;apply();draw()}}),h('button.btn'+(S.dark?'.pri':''),{textContent:'Dark',onclick(){S.dark=true;apply();draw()}}))),
+ h('section',{},h('h3',{textContent:'Lock screen password'}),h('div.row',{},h('button.btn.pri',{textContent:S.pw?'Change password':'Set password',onclick:async()=>{if(!await confirmPw())return;const a=await ask('New password','','password');if(!a)return;if(await ask('Type the new password again','','password')!==a)return ask('The two passwords did not match. Nothing was changed.',null);S.pw=await makePw(a);save();draw()}}),S.pw?h('button.btn',{textContent:'Remove password',onclick:async()=>{if(await confirmPw()){S.pw=null;save();draw()}}}):null)),
+ h('section',{},h('h3',{textContent:'Reset'}),h('button.btn',{textContent:'Delete everything and start again',onclick:async()=>{if(await ask('Delete all files and settings on this computer? This also signs you out. Anything already in the cloud stays there.',null)){C=null;keepC();S=structuredClone(DEF);save();location.reload()}}})))};draw()}},
+about:{t:'About',w:400,h:360,run(w,b){const d=h('div.about');b.append(d);w.refresh=()=>{d.innerHTML=LOGO;d.append(h('h2',{textContent:S.name}),h('p',{textContent:'Version 0.1, design demo'}),h('p',{textContent:'Open source under GPL-3.0. This demo runs in a browser. The full system will be built on Linux.'}))};w.refresh()}},
+viewer:{t:'Picture',w:660,h:460,hide:1,run(w,b,p){w.title(base(p));b.append(h('img.view',{src:S.fs[p],alt:base(p)}))}}
+};
+// calculator maths, without eval
+function calc(s){const t=s.match(/\d*\.?\d+(?:e[-+]?\d+)?|\d+\.|[-+×÷()]/g)||[];if(t.join('')!==s)throw 0;let i=0;
+ const at=()=>{const k=t[i++];if(k==='-')return-at();if(k==='+')return at();if(k==='('){const v=sum();if(t[i++]!==')')throw 0;return v}if(k===undefined||isNaN(k))throw 0;return+k};
+ const mul=()=>{let v=at();while(t[i]==='×'||t[i]==='÷')v=t[i++]==='×'?v*at():v/at();return v};
+ const sum=()=>{let v=mul();while(t[i]==='+'||t[i]==='-')v=t[i++]==='+'?v+mul():v-mul();return v};
+ const v=sum();if(i<t.length||!isFinite(v))throw 0;return v}
+
+/* ---------- window manager ---------- */
+let wins=[],z=10,active=null,count=0;const desk=$('#desk');
+function open_(id,arg){hideMenus();const a=APPS[id],W=desk.clientWidth,H=desk.clientHeight,small=W<600;
+ const el=h('section.win',{ariaLabel:a.t}),ti=h('b',{textContent:a.t}),body=h('div.body');
+ const w={id,key:id==='ipo'?'ipo:'+arg.p:id,a:id==='ipo'?arg.a:null,el,min:false,title:t=>ti.textContent=t};
+ const bt=(l,d,f,c='')=>{const e=h('button'+c,{title:l,ariaLabel:l,onclick:f});e.innerHTML=`<svg viewBox="0 0 12 12"><path d="${d}"/></svg>`;return e};
+ const bar=h('div.tbar',{},id==='ipo'?ipoIco(arg.a,'xs'):ico(id,'xs'),ti,bt('Minimise','M1 6h10',()=>{w.min=true;el.hidden=true;top_()}),bt('Maximise','M1.500 1.500h9v9h-9z',()=>max(w)),bt('Close','M1 1l10 10M11 1L1 11',()=>close_(w),'.x'));
+ const grip=h('div.grip');el.append(bar,body,grip);const sz=(v,d)=>v>=260&&v<=2000?v:d,ip=id==='ipo'?arg.a:{},ww=Math.min(sz(ip.width,a.w),W-16),hh=Math.min(sz(ip.height,a.h),H-16),o=count++%6*26;
+ place(w,{x:Math.max(8,Math.min((W-ww)/2-50+o,W-ww-8)),y:Math.max(8,Math.min((H-hh)/2-50+o,H-hh-8)),w:ww,h:hh});
+ el.addEventListener('pointerdown',()=>focus_(w),true);el.addEventListener('focusin',()=>focus_(w));
+ bar.ondblclick=e=>{if(!e.target.closest('button'))max(w)};
+ bar.onpointerdown=e=>{if(e.target.closest('button')||e.button)return;let r={...w.r},sx=e.clientX,sy=e.clientY,moved=false,snap=null;bar.setPointerCapture(e.pointerId);
+  bar.onpointermove=m=>{const dx=m.clientX-sx,dy=m.clientY-sy;if(!moved&&Math.hypot(dx,dy)<5)return;
+   if(!moved&&w.back){r={...w.back,x:m.clientX-w.back.w/2,y:r.y};w.back=null;el.classList.remove('max');sx=m.clientX;sy=m.clientY;moved=true;place(w,r);return}
+   moved=true;const DW=desk.clientWidth,DH=desk.clientHeight;place(w,{...r,x:Math.max(80-r.w,Math.min(DW-80,r.x+m.clientX-sx)),y:Math.max(0,Math.min(DH-40,r.y+m.clientY-sy))});
+   snap=m.clientY<4?{x:0,y:0,w:DW,h:DH,m:1}:m.clientX<8?{x:0,y:0,w:DW/2,h:DH}:m.clientX>DW-8?{x:DW/2,y:0,w:DW/2,h:DH}:null;
+   const s=$('#snap');s.hidden=!snap;if(snap)s.style.cssText=`left:${snap.x+6}px;top:${snap.y+6}px;width:${snap.w-12}px;height:${snap.h-12}px;z-index:${z}`};
+  bar.onpointerup=bar.onpointercancel=()=>{bar.onpointermove=null;$('#snap').hidden=true;if(snap&&moved){w.back=r;place(w,snap);el.classList.toggle('max',!!snap.m)}snap=null;moved=false}};
+ grip.onpointerdown=e=>{const r={...w.r};grip.setPointerCapture(e.pointerId);w.back=null;grip.onpointermove=m=>place(w,{...r,w:Math.max(260,r.w+m.clientX-e.clientX),h:Math.max(180,r.h+m.clientY-e.clientY)});grip.onpointerup=grip.onpointercancel=()=>grip.onpointermove=null};
+ desk.append(el);wins.push(w);a.run(w,body,arg);if(small)max(w);focus_(w);return w}
+function place(w,r){w.r=r;Object.assign(w.el.style,{left:r.x+'px',top:r.y+'px',width:r.w+'px',height:r.h+'px'})}
+function max(w){if(w.back){place(w,w.back);w.back=null;w.el.classList.remove('max')}else{w.back={...w.r};place(w,{x:0,y:0,w:desk.clientWidth,h:desk.clientHeight});w.el.classList.add('max')}}
+function focus_(w){if(active===w&&!w.min)return;active=w;w.min=false;w.el.hidden=false;w.el.style.zIndex=++z;wins.forEach(x=>x.el.classList.toggle('active',x===w));tasks()}
+function top_(){active=null;const n=wins.filter(w=>!w.min).sort((a,b)=>b.el.style.zIndex-a.el.style.zIndex)[0];if(n)focus_(n);else tasks()}
+async function close_(w){if(w.canClose&&!await w.canClose())return;if(w.done)w.done();w.el.remove();wins=wins.filter(x=>x!==w);top_()}
+if(!SB.url){APPS.cloud.hide=1;C=null}
+const PINS=['files','apps',...(SB.url?['cloud']:[]),'notes','paint','term','settings'];
+function tasks(){const keys=[...new Set([...PINS,...wins.map(w=>w.key)])];$('#tasks').replaceChildren(...keys.map(key=>{const mine=wins.filter(w=>w.key===key),a=mine[0]?.a,on=active&&active.key===key,t=a?a.name:APPS[key].t;
+ return h('button.task'+(mine.length?'.open':'')+(on?'.on':''),{title:t,ariaLabel:t,onclick(){hideMenus();if(!mine.length)return open_(key);if(on){if(mine.length>1)focus_(mine[(mine.indexOf(active)+1)%mine.length]);else{active.min=true;active.el.hidden=true;top_()}}else focus_(mine.at(-1))}},a?ipoIco(a,'s'):ico(key,'s'))}))}
+addEventListener('resize',()=>wins.forEach(w=>{if(w.el.classList.contains('max'))place(w,{x:0,y:0,w:desk.clientWidth,h:desk.clientHeight});else place(w,{...w.r,x:Math.max(0,Math.min(w.r.x,desk.clientWidth-80)),y:Math.max(0,Math.min(w.r.y,desk.clientHeight-40))})}));
+
+/* ---------- desktop, start menu, right-click ---------- */
+function drawIcons(){const mk=(k,t,f)=>h('button.dicon',{ondblclick:f,onclick:e=>{if(matchMedia('(pointer:coarse)').matches||e.detail===0)f()}},typeof k==='string'?ico(k):k,h('span',{textContent:t}));
+ $('#icons').replaceChildren(mk('files','Files',()=>open_('files','/')),mk('bin','Bin',()=>open_('files','/Bin')),...Object.keys(APPS).filter(k=>k!=='files'&&!APPS[k].hide).map(k=>mk(k,APPS[k].t,()=>open_(k))),...list('/Desktop').map(p=>mk(fIco(p),base(p),()=>openFile(p))))}
+function grid(){const q=$('#find').value.trim().toLowerCase(),r=Object.keys(APPS).filter(k=>!APPS[k].hide&&APPS[k].t.toLowerCase().includes(q)).map(k=>h('button',{onclick:()=>open_(k)},ico(k),h('span',{textContent:APPS[k].t})));
+ if(!q)r.push(...list('/Apps').filter(isIpo).map(p=>h('button',{onclick:()=>{hideMenus();runIpo(p)},style:'overflow-wrap:anywhere'},fIco(p),h('span',{textContent:base(p).slice(0,-7)}))));
+ if(q)r.push(...Object.keys(S.fs).filter(p=>base(p).toLowerCase().includes(q)).slice(0,8).map(p=>h('button',{onclick:()=>openFile(p),style:'overflow-wrap:anywhere'},fIco(p),h('span',{textContent:base(p)}))));
+ if(q)r.push(...PROGS.filter(p=>p.name.toLowerCase().includes(q)).slice(0,12).map(p=>h('button',{onclick:()=>runProg(p),style:'overflow-wrap:anywhere'},tile(p.name),h('span',{textContent:p.name}))),...web().filter(([n,u])=>(!HELP||isSite(u))&&n.toLowerCase().includes(q)).map(([n,u])=>h('button',{onclick:()=>launch(u)},tile(n),h('span',{textContent:n}))),h('button',{onclick:()=>launch('https://www.google.com/search?q='+encodeURIComponent(q))},tile('?'),h('span',{textContent:'Search the web'})));
+ $('#grid').replaceChildren(...(r.length?r:[h('p.empty',{textContent:'Nothing found.'})]))}
+function hideMenus(){$('#menu').hidden=$('#ctx').hidden=true;$('#start').setAttribute('aria-expanded','false')}
+$('#start').innerHTML=LOGO;$('#boot .spin').insertAdjacentHTML('beforeend',LOGO);$('#start').onclick=()=>{const o=$('#menu').hidden;hideMenus();if(o){$('#menu').hidden=false;$('#start').setAttribute('aria-expanded','true');$('#find').value='';grid();$('#find').focus()}};
+$('#find').oninput=grid;$('#find').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#grid button')?.click()}};
+addEventListener('pointerdown',e=>{if(!e.target.closest('#menu,#ctx,#start'))hideMenus()});
+addEventListener('keydown',e=>{if(e.key==='Escape')hideMenus()});
+addEventListener('blur',()=>setTimeout(()=>{const f=document.activeElement;if(f&&f.tagName==='IFRAME'){hideMenus();const w=wins.find(w=>w.el.contains(f));if(w)focus_(w)}}));
+desk.oncontextmenu=e=>{if(e.target.closest('.win'))return;e.preventDefault();hideMenus();const c=$('#ctx');
+ c.replaceChildren(...[['New note',()=>open_('notes')],['New folder',async()=>{const n=await ask('Folder name','New folder');if(okName(n))write(fresh('/Desktop',n),null)}],['Change wallpaper',()=>open_('settings')],['Open Terminal',()=>open_('term')],['About '+S.name,()=>open_('about')]].map(([t,f])=>h('button',{textContent:t,onclick(){hideMenus();f()}})));
+ c.hidden=false;c.style.left=Math.min(e.clientX,innerWidth-c.offsetWidth-8)+'px';c.style.top=Math.min(e.clientY,innerHeight-c.offsetHeight-8)+'px'};
+
+/* ---------- wallpapers, drawn in code ---------- */
+const svg=s=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">${s}</svg>`)}")`;
+const rnd=(n=>()=>(n=n*16807%2147483647)/2147483647)(77);
+const isle=(x,y,r,a=0)=>`<g transform="translate(${x} ${y}) rotate(${a})"><ellipse rx="${r*1.5}" ry="${r}" fill="#1595a0" opacity=".45"/><ellipse rx="${r*1.25}" ry="${r*.8}" fill="#3dbdb8" opacity=".75"/><ellipse rx="${r}" ry="${r*.6}" fill="#8fe0d0"/><ellipse rx="${r*.55}" ry="${r*.32}" fill="#f4e6c1"/><ellipse rx="${r*.42}" ry="${r*.22}" fill="#3f8a55"/></g>`;
+const WN={atoll:'Atoll from above',stars:'Glowing beach',dhoni:'Dhoni at sunset'};
+const WALLS={
+atoll:svg(`<defs><radialGradient id="g" cx=".62" cy=".45" r=".8"><stop offset="0" stop-color="#0f8291"/><stop offset=".45" stop-color="#075a70"/><stop offset="1" stop-color="#04283c"/></radialGradient><filter id="w" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="4" seed="8"/><feDisplacementMap in="SourceGraphic" scale="70"/></filter></defs><rect width="1600" height="1000" fill="url(#g)"/><g filter="url(#w)"><g fill="none" stroke-linecap="round" transform="rotate(-18 1000 500)"><ellipse cx="1000" cy="500" rx="430" ry="300" fill="#1a9aa3" opacity=".35"/><ellipse cx="1000" cy="500" rx="430" ry="300" stroke="#2bb0b0" stroke-width="90" stroke-dasharray="420 70 260 60" opacity=".6"/><ellipse cx="1000" cy="500" rx="430" ry="300" stroke="#8be0d1" stroke-width="36" stroke-dasharray="400 90 240 80"/><ellipse cx="1000" cy="500" rx="430" ry="300" stroke="#f3e5bf" stroke-width="11" stroke-dasharray="120 210 70 300"/></g>${isle(960,470,60,20)}${isle(1130,590,38,-30)}${isle(860,620,30,10)}${isle(330,800,75,-20)}${isle(480,890,36,15)}${isle(1500,130,60,30)}</g>`),
+stars:svg(`<defs><linearGradient id="g" x2="0" y2="1"><stop offset="0" stop-color="#050b1f"/><stop offset=".55" stop-color="#0d2a4a"/><stop offset=".56" stop-color="#07233c"/><stop offset="1" stop-color="#0a1626"/></linearGradient><filter id="b"><feGaussianBlur stdDeviation="9"/></filter></defs><rect width="1600" height="1000" fill="url(#g)"/>${[...Array(170)].map(()=>`<circle cx="${rnd()*1600|0}" cy="${rnd()*540|0}" r="${(rnd()*1.6+.4).toFixed(1)}" fill="#fff" opacity="${(rnd()*.8+.2).toFixed(1)}"/>`).join('')}<path d="M0 860Q300 740 640 800T1200 770T1600 700V1000H0z" fill="#141c26"/><path d="M0 860Q300 740 640 800T1200 770T1600 700" fill="none" stroke="#25b7ff" stroke-width="34" filter="url(#b)"/><path d="M0 860Q300 740 640 800T1200 770T1600 700" fill="none" stroke="#a5ecff" stroke-width="5"/>${[...Array(230)].map(()=>{const x=rnd()*1600;return`<circle cx="${x|0}" cy="${(850-x*.08+(rnd()-.45)*170)|0}" r="${(rnd()*2.6+.6).toFixed(1)}" fill="#59d4ff" opacity="${(rnd()*.8+.2).toFixed(1)}"/>`}).join('')}`),
+dhoni:svg(`<defs><linearGradient id="g" x2="0" y2="1"><stop offset="0" stop-color="#27456b"/><stop offset=".6" stop-color="#c7685a"/><stop offset="1" stop-color="#f6bd72"/></linearGradient><linearGradient id="s" x2="0" y2="1"><stop offset="0" stop-color="#d98662"/><stop offset="1" stop-color="#17324f"/></linearGradient></defs><rect width="1600" height="640" fill="url(#g)"/><circle cx="1080" cy="560" r="95" fill="#ffe7ae"/><rect y="640" width="1600" height="360" fill="url(#s)"/>${[...Array(26)].map((_,i)=>`<rect x="${1080-(100-i*2)+(rnd()-.5)*70|0}" y="${650+i*12}" width="${(200-i*4)*(.5+rnd()*.5)|0}" height="4" rx="2" fill="#ffe2a6" opacity="${(.8-i*.027).toFixed(2)}"/>`).join('')}<g fill="#122438"><path d="M600 660Q650 720 720 720H930Q985 712 1010 590Q965 662 900 666Z"/><path d="M797 670V330h8v340z"/><path d="M812 345Q960 470 940 640H812z" opacity=".93"/></g><path d="M0 640q120-40 330 0z" fill="#1c3047"/>`)};
+
+// draw the wallpaper once as a plain picture, so moving windows stays smooth
+const flat={};
+function paintWall(){const k=WALLS[S.wall]?S.wall:'atoll',use=u=>$('#wall').style.backgroundImage=$('#lock').style.backgroundImage=u;use(flat[k]||WALLS[k]);if(flat[k])return;
+ const i=new Image;i.onload=()=>{try{const c=h('canvas',{width:1920,height:1200});c.getContext('2d').drawImage(i,0,0,1920,1200);c.toBlob(b=>{if(!b)return;const u=URL.createObjectURL(b),p=new Image;p.onload=()=>{flat[k]=`url("${u}")`;if(S.wall===k)use(flat[k])};p.src=u},'image/jpeg',.93)}catch{}};i.src=WALLS[k].slice(5,-2)}
+/* ---------- start-up ---------- */
+function apply(){document.title=S.name;document.body.classList.toggle('dark',S.dark);document.documentElement.style.setProperty('--accent',S.accent);paintWall();$('#mname').textContent=S.name;if($('#boot'))$('#boot p').textContent=S.name;save();wins.forEach(w=>w.refresh&&w.refresh())}
+function tick(){const n=new Date(),t=n.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});$('#clock').replaceChildren(t,h('br'),n.toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'}));$('#lock .t').textContent=t;$('#lock .d').textContent=n.toLocaleDateString([],{weekday:'long',day:'numeric',month:'long'})}
+const behind=v=>['#desk','#bar','#menu','#ctx'].forEach(q=>$(q).inert=v);
+const lock=()=>{hideMenus();if($('#dlg').open)$('#dlg').close('');$('#lock').hidden=false;behind(true);$('#pw').hidden=!S.pw;$('#pw').value='';$('#pwmsg').textContent='';(S.pw?$('#pw'):$('#unlock button')).focus()};
+$('#unlock').onsubmit=async e=>{e.preventDefault();const m=$('#pwmsg');if(S.pw){if(!crypto.subtle){m.textContent='Open this page from your computer or an https address to unlock it.';return}m.textContent='Checking...';if(!await checkPw($('#pw').value)){m.textContent='Wrong password. Try again.';$('#pw').select();return}}
+ $('#pw').value='';$('#lock').hidden=true;behind(false);$('#start').focus({focusVisible:false})};
+$('#lockb').onclick=lock;$('#clock').onclick=()=>open_('settings');
+$('#restart').onclick=async()=>{hideMenus();if(await ask('Restart now? Unsaved work will be lost.',null))location.reload()};
+apply();tick();setInterval(tick,1000);drawIcons();tasks();lock();
+if(HELP)startHelper();if(C&&!C.expired)sync();addEventListener('online',()=>C&&!C.expired&&sync());document.addEventListener('visibilitychange',()=>{if(!document.hidden&&C&&!C.expired)sync()});
+setTimeout(()=>{$('#boot').style.opacity=0;setTimeout(()=>{$('#boot').remove();if(!$('#lock').hidden)(S.pw?$('#pw'):$('#unlock button')).focus()},500)},1500);
+</script>
+</body>
+</html>
