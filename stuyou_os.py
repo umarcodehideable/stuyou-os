@@ -14,6 +14,7 @@ URL = f"http://{HOST}/"
 HERE = Path(__file__).resolve().parent
 TOKEN = secrets.token_urlsafe(32)
 WINDOWS = os.name == "nt"
+SITES = {"syllabi": "https://www.syllabi.mv/games?play"}   # websites that open in a clean window
 programs = {}                  # id -> (name, windows app id)
 scanned = threading.Event()
 
@@ -135,6 +136,9 @@ class Handler(BaseHTTPRequestHandler):
             if do == "launch":
                 launch_app(programs[q["id"]][1])
                 return self.reply(200, {"ok": True})
+            if do == "window":
+                show(SITES[q["site"]], "--window-size=1100,760")
+                return self.reply(200, {"ok": True})
             path = real_path(q["root"], q["parts"])
             if do == "list":
                 with os.scandir(path) as it:
@@ -165,15 +169,15 @@ class Server(ThreadingHTTPServer):
     allow_reuse_address = not WINDOWS
 
 
-def show():
-    """Open in its own window with Edge or Chrome, or else in the normal browser."""
+def show(url=URL, size="--start-fullscreen"):
+    """Open in its own window, without tabs or an address bar, or else in the normal browser."""
     for base in ("ProgramFiles(x86)", "ProgramFiles", "LocalAppData"):
         for rel in (r"Microsoft\Edge\Application\msedge.exe", r"Google\Chrome\Application\chrome.exe"):
             exe = Path(os.environ.get(base, "-")) / rel
             if exe.is_file():
-                subprocess.Popen([str(exe), "--app=" + URL, "--start-fullscreen"])
+                subprocess.Popen([str(exe), "--app=" + url, size])
                 return
-    webbrowser.open(URL)
+    webbrowser.open(url)
 
 
 def already_running():
