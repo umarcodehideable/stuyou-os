@@ -7,7 +7,8 @@ create table public.os_saves (
 );
 alter table public.os_saves enable row level security;
 revoke all on public.os_saves from anon, authenticated;
-grant select, insert, update on public.os_saves to authenticated;
+grant select, insert, update, delete on public.os_saves to authenticated;
 create policy "os_saves read own" on public.os_saves for select to authenticated using ((select auth.uid()) = user_id);
 create policy "os_saves insert own" on public.os_saves for insert to authenticated with check ((select auth.uid()) = user_id);
 create policy "os_saves update own" on public.os_saves for update to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+create policy "os_saves delete own" on public.os_saves for delete to authenticated using ((select auth.uid()) = user_id);

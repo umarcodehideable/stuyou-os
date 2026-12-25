@@ -25,7 +25,7 @@ Press F11 to turn full screen on or off.
 
 ## Your files can disappear
 
-Files you make in Stuyou OS are saved only in your browser. You lose them if you clear the browser's data or close a private window. They also do not follow you to another browser or computer. Do not keep your only copy of anything important here.
+Files you make in Stuyou OS are saved only in your browser. You lose them if you clear the browser's data or close a private window. They also do not follow you to another browser or computer. Do not keep your only copy of anything important here. On the website, you can sign in to Cloud to save them online.
 
 Your real files on your computer are not affected.
 
@@ -57,9 +57,11 @@ An `.ipoexe` file is JSON text:
 
 `ipoexe`, `name` and `html` are needed. The others are optional. Programs run in a sandbox, so they cannot read your files, your account or the helper. To make a shortcut to an installed Windows program, use `"program": "Microsoft Word"` instead of `html`.
 
-## Cloud saving (optional)
+## Cloud saving
 
-Cloud saving is off. To turn it on, make your own [Supabase](https://supabase.com) project, run `supabase.sql` in its SQL editor, then put your project address and **publishable** key in the `SB` line of `index.html`. Never put a secret or `service_role` key there.
+**On [stuyou-os.vercel.app](https://stuyou-os.vercel.app):** make an account in the Cloud app to save your files online and open them on another computer. The files are kept on Stuyou's server, and the people who run it could see them, so do not save passwords or secrets. You can delete your cloud files at any time in the Cloud app.
+
+**In your own copy:** cloud saving is off. To turn it on, make your own [Supabase](https://supabase.com) project and run `supabase.sql` in its SQL editor. Then put your project address and **publishable** key in the empty `{url:'',key:''}` part of the `SB` line in `index.html`. Never put a secret or `service_role` key there.
 
 ## Safety
 
