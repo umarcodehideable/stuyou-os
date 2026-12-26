@@ -38,6 +38,8 @@ var (
 var updateKey []byte
 
 var updated atomic.Value // the version that is ready for the next start
+var doing atomic.Value   // what the updater is doing now, shown in About
+var lookNow = make(chan struct{}, 1)
 
 type release struct {
 	Version string
@@ -128,6 +130,7 @@ func update(me string) error {
 	if !newer(r.Version, have) || r.Exe.Size <= 0 || r.Exe.Size > 200<<20 {
 		return nil
 	}
+	doing.Store("downloading " + r.Version)
 	fresh, old := me+".new.exe", me+".old"
 	defer os.Remove(fresh)
 	f, err := os.OpenFile(fresh, os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0o755)
@@ -175,15 +178,29 @@ func update(me string) error {
 	return nil
 }
 
+// keepNew looks for a new version when Stuyou OS starts, every hour, and when About is opened.
 func keepNew() {
 	me, err := os.Executable()
 	if err != nil || updateSite == "" {
 		return
 	}
+	doing.Store("checking")
 	os.Remove(me + ".old")
 	time.Sleep(5 * time.Second) // let the window open first
 	for {
-		update(me)
-		time.Sleep(6 * time.Hour)
+		doing.Store("checking")
+		wait := time.Hour
+		if err := update(me); err != nil {
+			doing.Store("failed: " + err.Error())
+			wait = 5 * time.Minute
+		} else {
+			doing.Store("")
+		}
+		soonest := time.After(30 * time.Second) // never more often than this
+		select {
+		case <-time.After(wait):
+		case <-lookNow:
+			<-soonest
+		}
 	}
 }

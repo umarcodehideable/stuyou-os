@@ -173,7 +173,14 @@ func handle(w http.ResponseWriter, r *http.Request) {
 		}
 	case "update":
 		ready, _ := updated.Load().(string)
-		reply(w, 200, map[string]any{"auto": updateSite != "", "ready": ready})
+		now, _ := doing.Load().(string)
+		if q.ID == "look" { // About was opened
+			select {
+			case lookNow <- struct{}{}:
+			default:
+			}
+		}
+		reply(w, 200, map[string]any{"auto": updateSite != "", "ready": ready, "doing": now})
 	case "folders":
 		list := []string{}
 		for _, n := range order {
