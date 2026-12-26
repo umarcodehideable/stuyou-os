@@ -3,7 +3,8 @@
 set -uo pipefail
 cd "$(dirname "$0")"
 sdk="$ANDROID_HOME"; tools=$(ls -d "$sdk"/build-tools/3[4-9].* | sort -V | tail -1)
-sm=$(ls "$sdk"/cmdline-tools/*/bin/sdkmanager | head -1); am="$(dirname "$sm")/avdmanager"; adb="$sdk/platform-tools/adb"
+sm=$(ls "$sdk"/cmdline-tools/*/bin/sdkmanager | head -1); am="$(dirname "$sm")/avdmanager"; real="$sdk/platform-tools/adb"
+printf '#!/bin/bash\nexec timeout -k 5 ${T:-60} "%s" "$@"\n' "$real" > /tmp/adb; chmod +x /tmp/adb; adb=/tmp/adb
 img="system-images;android-34;google_apis;x86_64"
 echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null
 sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
@@ -16,8 +17,10 @@ else
 fi
 echo "== testing $apk"; "$tools/apksigner" verify --verbose --print-certs "$apk" | grep -vi "^WARNING"; "$tools/aapt2" dump badging "$apk" | head -6
 "$sdk/emulator/emulator" -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 >/tmp/emu.log 2>&1 &
-timeout 420 "$adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'; sleep 15
-"$adb" install -r "$apk"; "$adb" logcat -c
+"$adb" start-server >/dev/null 2>&1
+for i in $(seq 60); do [ "$(T=10 "$adb" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 5; done
+echo "phone ready after $SECONDS s"; tail -3 /tmp/emu.log; sleep 15
+T=180 "$adb" install -r "$apk"; "$adb" logcat -c
 "$adb" shell am start -W -n com.stuyou.os/.MainActivity; sleep 12
 shot(){ "$adb" exec-out screencap -p > "out/$1.png"; }
 shot 1-lock; "$adb" shell input keyevent 66; sleep 3; shot 2-desktop
@@ -41,4 +44,4 @@ tap Notes; "$adb" shell input text salaam; sleep 2; shot 6-notes; "$adb" shell i
 tap Games; tap "Meeru Rider"; sleep 8; shot 7-meeru; "$adb" shell input keyevent 4; sleep 2; tap "Syllabi Games"; sleep 6; shot 8-syllabi
 "$adb" shell dumpsys activity activities | grep -m3 -E "ResumedActivity"
 "$adb" logcat -d | grep -E "FATAL|AndroidRuntime|chromium.*(Uncaught|SEVERE)" | head -20 > out/errors.txt; echo "errors:"; cat out/errors.txt
-"$adb" emu kill || true
+"$adb" emu kill || true; echo "done after $SECONDS s"
