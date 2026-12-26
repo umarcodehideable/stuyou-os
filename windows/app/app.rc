@@ -1,0 +1,17 @@
+1 ICON "icon.ico"
+1 24 "app.manifest"
+1 VERSIONINFO
+FILEVERSION 0,1,0,0
+PRODUCTVERSION 0,1,0,0
+{
+ BLOCK "StringFileInfo" { BLOCK "040904B0" {
+  VALUE "CompanyName", "Stuyou"
+  VALUE "FileDescription", "Stuyou OS"
+  VALUE "FileVersion", "0.1.0.0"
+  VALUE "LegalCopyright", "Copyright (C) 2026 Stuyou. GPL-3.0"
+  VALUE "OriginalFilename", "Stuyou OS.exe"
+  VALUE "ProductName", "Stuyou OS"
+  VALUE "ProductVersion", "0.1.0.0"
+ } }
+ BLOCK "VarFileInfo" { VALUE "Translation", 0x409, 1200 }
+}

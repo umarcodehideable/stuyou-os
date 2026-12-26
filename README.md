@@ -37,6 +37,8 @@ Your real files on your computer are not affected.
 | `index.html` | The whole desktop |
 | `stuyou_os.py` | The Windows helper. It uses only what comes with Python |
 | `Start Stuyou OS.bat` | Starts the helper |
+| `apps/stuyou-os/stuyou-os.exe` | Stuyou OS for Windows in one file. It needs no Python |
+| `windows/` | The code of that program and its installer. `python3 windows/build.py` builds both |
 | `examples/` | A sample `.ipoexe` program |
 | `supabase.sql` | Optional setup for cloud saving |
 
@@ -62,11 +64,13 @@ An `.ipoexe` file is JSON text:
 
 **On [stuyou-os.vercel.app](https://stuyou-os.vercel.app):** make an account in the Cloud app to save your files online and open them on another computer. The files are kept on Stuyou's server, and the people who run it could see them, so do not save passwords or secrets. You can delete your cloud files at any time in the Cloud app.
 
+`stuyou-os.exe` from this page uses the same Cloud.
+
 **In your own copy:** cloud saving is off. To turn it on, make your own [Supabase](https://supabase.com) project and run `supabase.sql` in its SQL editor. Then put your project address and **publishable** key in the empty `{url:'',key:''}` part of the `SB` line in `index.html`. Never put a secret or `service_role` key there.
 
 ## Safety
 
-- The helper answers only your own computer and only the Stuyou OS page. It can list and open files, but it cannot change or delete them.
+- The helper and `stuyou-os.exe` answer only your own computer and only the Stuyou OS page. They can list and open files, but they cannot change or delete them.
 - The lock screen is part of the demo. It is not real protection.
 - Only install `.ipoexe` programs from people you trust.
 
