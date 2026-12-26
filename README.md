@@ -16,7 +16,9 @@ Stuyou OS is an early design demo (version 0.1). It runs in a browser and looks 
 
 **Quick look:** download `index.html` and open it in Chrome or Edge.
 
-**With your real files and programs (Windows):**
+**Install it on Windows:** download [stuyou-os-setup.exe](https://stuyou-os.vercel.app/apps/stuyou-os/stuyou-os-setup.exe) and open it. It is not signed yet, so Windows may show a warning. To remove Stuyou OS, use Windows Settings, under Apps.
+
+**Without the installer (Windows):**
 
 1. Install [Python 3](https://www.python.org/downloads/). During setup, tick "Add python.exe to PATH".
 2. Press the green **Code** button on this page, then **Download ZIP**, and extract it.
