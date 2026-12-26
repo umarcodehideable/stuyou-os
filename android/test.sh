@@ -23,19 +23,21 @@ echo "phone ready after $SECONDS s"; tail -3 /tmp/emu.log; [ "$("$adb" get-state
 T=180 "$adb" install -r "$apk"; "$adb" logcat -c
 "$adb" shell am start -W -n com.stuyou.os/.MainActivity; sleep 12
 shot(){ "$adb" exec-out screencap -p > "out/$1.png"; }
-shot 1-lock; "$adb" shell input keyevent 66; sleep 3; shot 2-desktop
+shot 1-lock
 size=$("$adb" shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1); W=${size%x*}; H=${size#*x}; echo "screen $W x $H"
 cat > /tmp/tap.py <<'P'
-import subprocess, re, sys
+import subprocess, re, sys, time
 adb = sys.argv[1]
-subprocess.run([adb, "shell", "uiautomator", "dump", "/sdcard/u.xml"], capture_output=True)
-x = subprocess.run([adb, "exec-out", "cat", "/sdcard/u.xml"], capture_output=True, text=True).stdout
-for want in sys.argv[2:]:
-    for n in re.findall(r"<node [^>]*>", x):
-        t = re.search(r' text="([^"]*)"', n)[1] or re.search(r'content-desc="([^"]*)"', n)[1]
-        if t.strip() == want:
-            a = list(map(int, re.findall(r"\d+", re.search(r'bounds="([^"]*)"', n)[1])))
-            subprocess.run([adb, "shell", "input", "tap", str((a[0]+a[2])//2), str((a[1]+a[3])//2)]); print("tapped", want); sys.exit()
+for go in range(5):
+    subprocess.run([adb, "shell", "uiautomator", "dump", "/sdcard/u.xml"], capture_output=True)
+    x = subprocess.run([adb, "exec-out", "cat", "/sdcard/u.xml"], capture_output=True, text=True).stdout
+    for want in sys.argv[2:]:
+        for n in re.findall(r"<node [^>]*>", x):
+            t = re.search(r' text="([^"]*)"', n)[1] or re.search(r'content-desc="([^"]*)"', n)[1]
+            if t.strip() == want:
+                a = list(map(int, re.findall(r"\d+", re.search(r'bounds="([^"]*)"', n)[1])))
+                subprocess.run([adb, "shell", "input", "tap", str((a[0]+a[2])//2), str((a[1]+a[3])//2)]); print("tapped", want); sys.exit()
+    time.sleep(3)
 print("not found", sys.argv[2:], sorted(set(filter(None, re.findall(r' (?:text|content-desc)="([^"]*)"', x))))[:60])
 P
 tap(){ python3 /tmp/tap.py "$adb" "$@"; sleep 4; }
@@ -43,5 +45,7 @@ tap Unlock; shot 3-unlocked; tap Files; shot 4-files; "$adb" shell input keyeven
 tap Notes; "$adb" shell input text salaam; sleep 2; shot 6-notes; "$adb" shell input keyevent 4; sleep 2; "$adb" shell input keyevent 4; sleep 2; tap OK
 tap Games; tap "Meeru Rider"; sleep 8; shot 7-meeru; "$adb" shell input keyevent 4; sleep 2; tap "Syllabi Games"; sleep 6; shot 8-syllabi
 "$adb" shell dumpsys activity activities | grep -m3 -E "ResumedActivity"
-"$adb" logcat -d | grep -E "FATAL|AndroidRuntime|chromium.*(Uncaught|SEVERE)" | head -20 > out/errors.txt; echo "errors:"; cat out/errors.txt
+echo "== no internet, after a full restart"; "$adb" shell svc wifi disable; "$adb" shell svc data disable; sleep 3
+"$adb" shell am force-stop com.stuyou.os; sleep 1; "$adb" shell am start -W -n com.stuyou.os/.MainActivity | grep Status; sleep 5; tap Unlock; tap Files; shot 9-offline
+"$adb" logcat -d | grep -E "FATAL|E AndroidRuntime|chromium.*(Uncaught|SEVERE)" | head -20 > out/errors.txt; echo "errors:"; cat out/errors.txt
 "$adb" emu kill || true; echo "done after $SECONDS s"
