@@ -67,7 +67,7 @@ An `.ipoexe` file is JSON text:
 }
 ```
 
-`ipoexe`, `name` and `html` are needed. The others are optional. Programs run in a sandbox, so they cannot read your files, your account or the helper. To make a shortcut to an installed Windows program, use `"program": "Microsoft Word"` instead of `html`.
+`ipoexe`, `name` and `html` are needed. The others are optional. Programs run in a sandbox, so they cannot read your files, your account or the helper. When a program sets an iframe's `src` to a website, Stuyou OS shows that website with its own storage, so sign-ins can work. The website cannot reach Stuyou OS either. To make a shortcut to an installed Windows program, use `"program": "Microsoft Word"` instead of `html`.
 
 ## Cloud saving
 

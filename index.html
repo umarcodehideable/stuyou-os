@@ -189,7 +189,7 @@ const pick=dir=>new Promise(r=>{const i=h('input',{type:'file',multiple:true,web
 const idb=(mode,fn)=>new Promise(r=>{try{const q=indexedDB.open('stuyou-os',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onerror=()=>r(null);q.onsuccess=()=>{const t=q.result.transaction('k',mode).objectStore('k'),x=fn(t);x.onsuccess=()=>r(x.result);x.onerror=()=>r(null)}}catch{r(null)}});
 const kindOf=(n,t='')=>/\.(png|jpe?g|gif|webp|svg|bmp|ico|avif)$/i.test(n)?'img':/\.(mp4|webm|mov|m4v)$/i.test(n)?'video':/\.(mp3|wav|ogg|m4a|flac|aac)$/i.test(n)?'audio':/\.pdf$/i.test(n)?'pdf':'';
 /* ---------- helper program (stuyou_os.py): real folders and programs ---------- */
-const HELP=window.STUYOU_TOKEN||null,PHONE=!!window.STUYOU_ANDROID,VERSION='0.2.0';let PROGS=[],progsReady=false,ROOTS=[];
+const HELP=window.STUYOU_TOKEN||null,PHONE=!!window.STUYOU_ANDROID,VERSION='0.2.1';let PROGS=[],progsReady=false,ROOTS=[];
 async function helper(q,raw){let t;try{t=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json','X-Stuyou-Token':HELP},body:JSON.stringify(q)})}catch{throw Error('The helper has stopped. Open "Start Stuyou OS.bat" again.')}
  if(!t.ok)throw Error(t.status===403&&q.do==='folders'?'The helper was restarted. Refresh this page.':(await t.json()).error);return raw?t.blob():t.json()}
 const pcNode=(root,parts,name,dir)=>dir?{name,dir,kids:async()=>(await helper({do:'list',root,parts})).map(x=>pcNode(root,[...parts,x.name],x.name,x.dir))}:{name,run:()=>helper({do:'open',root,parts}),file:async()=>new File([await helper({do:'read',root,parts},true)],name)};
@@ -233,7 +233,15 @@ const pickFile=accept=>new Promise(r=>{const i=h('input',{type:'file',accept});i
 function download(name,text){if(PHONE){prompt('stuyou-save:'+name,text);return}const u=URL.createObjectURL(new Blob([text],{type:'application/octet-stream'}));h('a',{href:u,download:name}).click();setTimeout(()=>URL.revokeObjectURL(u),5000)}
 // gives each program its own small saved storage, because the sandbox has none
 function ipoPage(html,data){const j=JSON.stringify(data).replace(/</g,'\\u003c');
- const shim=`<script>(()=>{const mk=(d,keep)=>{const s=()=>keep&&parent.postMessage({ipoSave:d},'*');return{getItem:k=>Object.hasOwn(d,k)?d[k]:null,setItem(k,v){d[k]=String(v);s()},removeItem(k){delete d[k];s()},clear(){for(const k in d)delete d[k];s()},key:i=>Object.keys(d)[i]??null,get length(){return Object.keys(d).length}}};Object.defineProperty(window,'localStorage',{value:mk(${j},true)});Object.defineProperty(window,'sessionStorage',{value:mk({},false)})})()<\/script>`;
+ const shim=`<script>(()=>{const mk=(d,keep)=>{const s=()=>keep&&parent.postMessage({ipoSave:d},'*');return{getItem:k=>Object.hasOwn(d,k)?d[k]:null,setItem(k,v){d[k]=String(v);s()},removeItem(k){delete d[k];s()},clear(){for(const k in d)delete d[k];s()},key:i=>Object.keys(d)[i]??null,get length(){return Object.keys(d).length}}};Object.defineProperty(window,'localStorage',{value:mk(${j},true)});Object.defineProperty(window,'sessionStorage',{value:mk({},false)});
+/* A website in a program would share the program's sandbox, where it has no storage, and many websites then crash.
+   So Stuyou OS shows the website itself, exactly over the place of the program's iframe. */
+const F=HTMLIFrameElement.prototype,o=Object.getOwnPropertyDescriptor(F,'src'),seen=new Map();let n=0,on=false;
+const look=()=>{for(const[f,v]of seen){let t=null;if(f.isConnected){const b=f.getBoundingClientRect(),c=getComputedStyle(f);v.was=true;t={ipoView:v.id,url:v.url,x:b.x,y:b.y,w:b.width,h:b.height,show:b.width>0&&b.height>0&&c.visibility!=='hidden',dark:c.filter.includes('invert')}}
+ else if(v.was){seen.delete(f);parent.postMessage({ipoView:v.id,close:true},'*');continue}
+ if(t){const j=JSON.stringify(t);if(j!==v.sent){v.sent=j;parent.postMessage(t,'*')}}}
+ if(on=seen.size>0)requestAnimationFrame(look)};
+Object.defineProperty(F,'src',{configurable:true,enumerable:true,get(){return seen.get(this)?.url??o.get.call(this)},set(u){u=String(u);if(/^https?:/i.test(u)){seen.set(this,{id:seen.get(this)?.id??++n,url:u});if(!on){on=true;requestAnimationFrame(look)}}else{if(seen.has(this)){parent.postMessage({ipoView:seen.get(this).id,close:true},'*');seen.delete(this)}o.set.call(this,u)}}})})()<\/script>`;
  const m=html.match(/<head[^>]*>/i)||html.match(/<!doctype[^>]*>/i);return m?html.slice(0,m.index+m[0].length)+shim+html.slice(m.index+m[0].length):'<!DOCTYPE html>'+shim+html}
 function openFile(p){if(isDir(p))open_('files',p);else if(isIpo(p))runIpo(p);else if(S.fs[p].startsWith('data:image/'))open_('viewer',p);else open_('notes',p)}
 
@@ -287,8 +295,14 @@ cloud:{t:'Cloud',w:440,h:470,run(w,b){w.draw=()=>{const box=h('div.set'),msg=h('
  b.replaceChildren(box)};w.draw()}},
 ipo:{t:'Program',w:560,h:460,hide:1,run(w,b,{p,a}){w.title(a.name);const key='stuyou-ipo:'+base(p);let d={};try{d=JSON.parse(localStorage.getItem(key))||{}}catch{}
  const f=h('iframe',{title:a.name,allow:'fullscreen *',style:'flex:1;border:0;width:100%;background:#fff'});f.setAttribute('sandbox','allow-scripts allow-forms allow-modals allow-popups');f.srcdoc=ipoPage(a.html,d);
- const on=e=>{if(e.source===f.contentWindow&&e.data&&typeof e.data.ipoOpen==='string'){if(isSite(e.data.ipoOpen)&&(!navigator.userActivation||navigator.userActivation.isActive))launch(e.data.ipoOpen);return}
-  if(e.source===f.contentWindow&&e.data&&typeof e.data.ipoSave==='object'){const t=JSON.stringify(e.data.ipoSave);if(t.length<1e6)try{localStorage.setItem(key,t)}catch{}}};addEventListener('message',on);w.done=()=>removeEventListener('message',on);b.append(f)}},
+ const views=new Map(),layer=h('div',{style:'position:absolute;inset:0;overflow:hidden;pointer-events:none'}),box=h('div',{style:'flex:1;min-height:0;display:flex;position:relative'},f,layer);
+ // a website keeps its own storage here. It is on its own address, so it cannot reach Stuyou OS
+ const view=m=>{let v=views.get(m.ipoView);if(m.close){v?.remove();views.delete(m.ipoView);return}
+  if(!v){if(views.size>40)return;v=h('iframe',{title:'Website',allow:'fullscreen; autoplay'});views.set(m.ipoView,v)}
+  if(v.dataset.url!==m.url){let own=true;try{own=!isSite(m.url)||new URL(m.url).origin===location.origin}catch{}if(own)return;v.dataset.url=m.url;v.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-pointer-lock allow-downloads');v.src=m.url}
+  const px=n=>(Number(n)||0)+'px';Object.assign(v.style,{position:'absolute',border:0,background:'#fff',pointerEvents:'auto',left:px(m.x),top:px(m.y),width:px(m.w),height:px(m.h),display:m.show?'block':'none',filter:m.dark?'invert(1) hue-rotate(180deg)':''});if(!v.isConnected)layer.append(v)};
+ const on=e=>{if(e.source===f.contentWindow&&e.data&&typeof e.data.ipoView==='number')return view(e.data);if(e.source===f.contentWindow&&e.data&&typeof e.data.ipoOpen==='string'){if(isSite(e.data.ipoOpen)&&(!navigator.userActivation||navigator.userActivation.isActive))launch(e.data.ipoOpen);return}
+  if(e.source===f.contentWindow&&e.data&&typeof e.data.ipoSave==='object'){const t=JSON.stringify(e.data.ipoSave);if(t.length<1e6)try{localStorage.setItem(key,t)}catch{}}};addEventListener('message',on);w.done=()=>removeEventListener('message',on);b.append(box)}},
 maker:{t:'App Maker',w:560,h:520,run(w,b){let made=null;const name=h('input.field',{placeholder:'Program name, for example My Game',maxLength:40,ariaLabel:'Program name'}),code=h('textarea.field',{placeholder:'Paste HTML code here, or press "Choose HTML file"',spellcheck:false,ariaLabel:'HTML code',style:'height:150px;resize:vertical;font-family:ui-monospace,Consolas,monospace'}),msg=h('p',{});msg.setAttribute('role','status');
  const dl=h('button.btn',{textContent:'Download .ipoexe',disabled:true,onclick:()=>download(base(made),S.fs[made])});
  const done=o=>{const n=readIpo(makeIpo(o)).name,t=makeIpo({...o,name:n});if(t.length>3e6)return msg.textContent='That is too big. The limit is 3 MB.';made=fresh('/Apps',n+'.ipoexe');write(made,t);dl.disabled=false;msg.textContent=`Made "${base(made)}". It is in Files, in the Apps folder.`;return true};
@@ -340,7 +354,7 @@ term:{t:'Terminal',w:600,h:380,run(w,b){let cwd='/Documents',hist=[],hi=0;const 
   touch:a=>{const p=abs(a);if(!a||!parentOk(p))return'Give a valid file name';if(!has(p))write(p,'')},
   rm:a=>{const p=abs(a);if(!a||!has(p)||p==='/')return'No such file: '+a;if(SYS.includes(p))return'That is a system folder';if(p.startsWith('/Bin/'))return'Already in the Bin';if(cwd===p||cwd.startsWith(p+'/'))return'You are inside that folder. Use cd .. first';bin(p)},
   open:a=>{const p=abs(a);if(a&&has(p))return void openFile(p);const k=Object.keys(APPS).find(k=>!APPS[k].hide&&(k===a.toLowerCase()||APPS[k].t.toLowerCase()===a.toLowerCase()));if(k)return void open_(k);return'Nothing called: '+a},
-  date:()=>new Date().toString(),about:()=>S.name+'\nVersion 0.1 (design demo)\nLicence: GPL-3.0'};
+  date:()=>new Date().toString(),about:()=>S.name+'\nVersion '+VERSION+' (design demo)\nLicence: GPL-3.0'};
  f.onsubmit=e=>{e.preventDefault();const l=inp.value.trim();inp.value='';say(lab.textContent+' '+l);if(!l)return;hist.push(l);hi=hist.length;const[c]=l.split(/\s+/),a=l.slice(c.length).trim();if(c==='clear'){box.querySelectorAll('pre').forEach(x=>x.remove());return}const r=Object.hasOwn(C,c)?C[c](a):`Unknown command: ${c}. Type help.`;if(r)say(r)};
  inp.onkeydown=e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();hi=Math.max(0,Math.min(hist.length,hi+(e.key==='ArrowUp'?-1:1)));inp.value=hist[hi]||''}};
  box.onclick=()=>{if(!String(getSelection()))inp.focus()};b.append(box);pr();say(S.name+' terminal. Type help to see the commands.');inp.focus()}},
