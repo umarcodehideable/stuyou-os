@@ -1,0 +1,85 @@
+yes: standard output: Broken pipe
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+t.avd
+t.ini
+== testing ../apps/stuyou-os/stuyou-os.apk
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/usr/local/lib/android/sdk/build-tools/37.0.0/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V2 Signer: certificate DN: C=MV, O=Stuyou, CN=Stuyou OS
+V2 Signer: certificate SHA-256 digest: 1b7d8b98e10c6f9611093eddca5e39bc15f5a480b063e6476c2dbbc5c075de67
+V2 Signer: certificate SHA-1 digest: 34a61f40f29b2ade98b196ce35ea5d3b650c55a0
+V2 Signer: certificate MD5 digest: 60eca0185b494bf53edb19043daa7827
+V2 Signer: key algorithm: RSA
+V2 Signer: key size (bits): 3072
+V2 Signer: public key SHA-256 digest: f612ae71467a9ff7442ae251d4bb9e4d581d2bdb5c74cb08b6cdee29208e8d8c
+V2 Signer: public key SHA-1 digest: 13746e924d39dc6f74854649a01fc94921d8fa5e
+V2 Signer: public key MD5 digest: 9a8df440664e91eccbd6535f400d5acc
+package: name='com.stuyou.os' versionCode='200' versionName='0.2.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+minSdkVersion:'26'
+targetSdkVersion:'34'
+uses-permission: name='android.permission.INTERNET'
+application-label:'Stuyou OS'
+application-icon-160:'res/mipmap-anydpi-v26/ic_launcher.xml'
+phone ready after 78 s
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 38714 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.stuyou.os/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.stuyou.os/.MainActivity
+TotalTime: 3548
+WaitTime: 3562
+Complete
+screen 1080 x 2400
+tapped Unlock
+tapped Files
+tapped Notes
+tapped OK
+tapped Games
+tapped Meeru Rider
+tapped Syllabi Games
+    topResumedActivity=ActivityRecord{2cea330 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t9}
+  ResumedActivity: ActivityRecord{2cea330 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t9}
+== no internet, after a full restart
+Status: ok
+tapped Unlock
+tapped Files
+errors:
+== an older app updates itself from the website
+Built android/out/unsigned.apk
+Success
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 1269 ms
+Status: ok
+tapped Unlock
+tapped About
+text="Version 0.1.9, design demo"
+text="New versions install by themselves."
+Status: ok
+tapped Unlock
+tapped About
+text="Version 0.2.0, design demo"
+text="New versions install by themselves."
+--------- beginning of main
+12-26 11:57:39.690  6458  6483 I StuyouOS: Version 0.2.0 is ready for the next start
+OK: killing emulator, bye bye
+OK
+done after 331 s
