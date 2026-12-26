@@ -1,0 +1,44 @@
+#!/bin/bash
+# Installs the app on an emulator and takes pictures. Uses a throwaway key, or the released app when there is one.
+set -uo pipefail
+cd "$(dirname "$0")"
+sdk="$ANDROID_HOME"; tools=$(ls -d "$sdk"/build-tools/3[4-9].* | sort -V | tail -1)
+sm=$(ls "$sdk"/cmdline-tools/*/bin/sdkmanager | head -1); am="$(dirname "$sm")/avdmanager"; adb="$sdk/platform-tools/adb"
+img="system-images;android-34;google_apis;x86_64"
+echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null
+sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+yes | "$sm" --install "emulator" "platform-tools" "$img" >/dev/null 2>&1; echo no | "$am" create avd -n t -k "$img" -d pixel_6 --force >/dev/null 2>&1
+apk=out/test.apk
+if [ -f ../apps/stuyou-os/stuyou-os.apk ]; then apk=../apps/stuyou-os/stuyou-os.apk
+else
+  keytool -genkeypair -keystore /tmp/t.p12 -storepass testtest -alias t -keyalg RSA -keysize 2048 -validity 30 -dname CN=test 2>/dev/null
+  "$tools/apksigner" sign --ks /tmp/t.p12 --ks-pass pass:testtest --out $apk out/unsigned.apk
+fi
+echo "== testing $apk"; "$tools/apksigner" verify --verbose --print-certs "$apk" | grep -vi "^WARNING"; "$tools/aapt2" dump badging "$apk" | head -6
+"$sdk/emulator/emulator" -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 >/tmp/emu.log 2>&1 &
+timeout 420 "$adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'; sleep 15
+"$adb" install -r "$apk"; "$adb" logcat -c
+"$adb" shell am start -W -n com.stuyou.os/.MainActivity; sleep 12
+shot(){ "$adb" exec-out screencap -p > "out/$1.png"; }
+shot 1-lock; "$adb" shell input keyevent 66; sleep 3; shot 2-desktop
+size=$("$adb" shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1); W=${size%x*}; H=${size#*x}; echo "screen $W x $H"
+cat > /tmp/tap.py <<'P'
+import subprocess, re, sys
+adb = sys.argv[1]
+subprocess.run([adb, "shell", "uiautomator", "dump", "/sdcard/u.xml"], capture_output=True)
+x = subprocess.run([adb, "exec-out", "cat", "/sdcard/u.xml"], capture_output=True, text=True).stdout
+for want in sys.argv[2:]:
+    for n in re.findall(r"<node [^>]*>", x):
+        t = re.search(r' text="([^"]*)"', n)[1] or re.search(r'content-desc="([^"]*)"', n)[1]
+        if t.strip() == want:
+            a = list(map(int, re.findall(r"\d+", re.search(r'bounds="([^"]*)"', n)[1])))
+            subprocess.run([adb, "shell", "input", "tap", str((a[0]+a[2])//2), str((a[1]+a[3])//2)]); print("tapped", want); sys.exit()
+print("not found", sys.argv[2:], sorted(set(filter(None, re.findall(r' (?:text|content-desc)="([^"]*)"', x))))[:60])
+P
+tap(){ python3 /tmp/tap.py "$adb" "$@"; sleep 4; }
+tap Unlock; shot 3-unlocked; tap Files; shot 4-files; "$adb" shell input keyevent 4; sleep 2; shot 5-back
+tap Notes; "$adb" shell input text salaam; sleep 2; shot 6-notes; "$adb" shell input keyevent 4; sleep 2; "$adb" shell input keyevent 4; sleep 2; tap OK
+tap Games; tap "Meeru Rider"; sleep 8; shot 7-meeru; "$adb" shell input keyevent 4; sleep 2; tap "Syllabi Games"; sleep 6; shot 8-syllabi
+"$adb" shell dumpsys activity activities | grep -m3 -E "ResumedActivity"
+"$adb" logcat -d | grep -E "FATAL|AndroidRuntime|chromium.*(Uncaught|SEVERE)" | head -20 > out/errors.txt; echo "errors:"; cat out/errors.txt
+"$adb" emu kill || true
