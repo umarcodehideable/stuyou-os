@@ -248,6 +248,10 @@ function ipoIco(a,z=''){if(!a||typeof a.icon!=='string'||a.icon.length>400000||!
 const fIco=(p,z)=>fileIco(p)==='ipo'?ipoIco(readIpo(S.fs[p]),z):ico(fileIco(p),z);
 const fileIco=p=>p==='/Bin'?'bin':isIpo(p)&&!isDir(p)?'ipo':isDir(p)?'folder':S.fs[p].startsWith('data:image/')?'viewer':'notes';
 
+// the same ids are in SITES in stuyou_os.py
+const GAMES=[['syllabi','Syllabi Games','https://www.syllabi.mv/games?play'],['meeru','Meeru Rider','https://play.meeruridergame.com/']];
+function playGame([id,,u]){if(HELP)return helper({do:'window',site:id}).catch(e=>ask(e.message==='That request was not understood.'?'Replace stuyou_os.py with the new one to open this game.':e.message,null));
+ const w=Math.min(1100,screen.availWidth-40),t=Math.min(760,screen.availHeight-80),p=open(u,'_blank',`popup,width=${w},height=${t},left=${(screen.availWidth-w)/2|0},top=${(screen.availHeight-t)/2|0}`);if(p)p.opener=null;else ask('Your browser blocked the game window. Allow pop-ups for this page, then try again.',null)}
 const APPS={
 pc:{t:'My computer',w:720,h:460,run(w,b){let trail=[],old=null,turn=0;const path=h('span.path'),g=h('div.files');
  const start=n=>{if(n){trail=[n];show()}};
@@ -345,9 +349,7 @@ paint:{t:'Paint',w:680,h:500,run(w,b){const c=h('canvas',{width:640,height:380})
  c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);last=pt(e);line(e)};c.onpointermove=e=>last&&line(e);c.onpointerup=c.onpointercancel=()=>last=null;
  b.append(h('div.tools',{},...sws,size,h('button.btn',{textContent:'Clear',onclick:()=>{x.fillStyle='#fff';x.fillRect(0,0,640,380)}}),h('button.btn.pri',{textContent:'Save',onclick:async()=>{let n=await ask('Save in Pictures as','Drawing.png');if(!okName(n))return;if(!/\.png$/i.test(n))n+='.png';write(fresh('/Pictures',n),c.toDataURL());dirty=false}})),h('div.paint',{},c));
  w.canClose=async()=>!dirty||await ask('Close without saving your drawing?',null)}},
-games:{t:'Syllabi Games',go(){const u='https://www.syllabi.mv/games?play';
- if(HELP)return helper({do:'window',site:'syllabi'}).catch(e=>ask(e.message==='That request was not understood.'?'Replace stuyou_os.py with the new one to open this game.':e.message,null));
- const w=Math.min(1100,screen.availWidth-40),t=Math.min(760,screen.availHeight-80);const p=open(u,'_blank',`popup,width=${w},height=${t},left=${(screen.availWidth-w)/2|0},top=${(screen.availHeight-t)/2|0}`);if(p)p.opener=null;else ask('Your browser blocked the game window. Allow pop-ups for this page, then try again.',null)}},
+games:{t:'Games',w:420,h:260,run(w,b){b.append(h('div.files',{},...GAMES.map(g=>h('button.file',{title:g[2],onclick:()=>playGame(g)},ico('games'),h('span',{textContent:g[1]})))),h('p.note',{textContent:'Each game is its own website and opens in its own window.'}))}},
 settings:{t:'Settings',w:560,h:520,run(w,b){const s=h('div.set');b.append(s);const draw=()=>{const name=h('input.field',{value:S.name,maxLength:30,ariaLabel:'OS name',style:'max-width:260px'});
  s.replaceChildren(h('section',{},h('h3',{textContent:'OS name'}),h('form.row',{onsubmit(e){e.preventDefault();S.name=name.value.trim()||DEF.name;apply()}},name,h('button.btn.pri',{textContent:'Change name'}))),
  h('section',{},h('h3',{textContent:'Wallpaper'}),h('div.row',{},...Object.keys(WALLS).map(k=>h('button.thumb'+(S.wall===k?'.on':''),{style:`background-image:${WALLS[k]}`,title:WN[k],ariaLabel:WN[k],onclick(){S.wall=k;apply();draw()}})))),
@@ -367,7 +369,7 @@ function calc(s){const t=s.match(/\d*\.?\d+(?:e[-+]?\d+)?|\d+\.|[-+×÷()]/g)||[
 
 /* ---------- window manager ---------- */
 let wins=[],z=10,active=null,count=0;const desk=$('#desk');
-function open_(id,arg){hideMenus();if(APPS[id].go)return APPS[id].go();const a=APPS[id],W=desk.clientWidth,H=desk.clientHeight,small=W<600;
+function open_(id,arg){hideMenus();const a=APPS[id],W=desk.clientWidth,H=desk.clientHeight,small=W<600;
  const el=h('section.win',{ariaLabel:a.t}),ti=h('b',{textContent:a.t}),body=h('div.body');
  const w={id,key:id==='ipo'?'ipo:'+arg.p:id,a:id==='ipo'?arg.a:null,el,min:false,title:t=>ti.textContent=t};
  const bt=(l,d,f,c='')=>{const e=h('button'+c,{title:l,ariaLabel:l,onclick:f});e.innerHTML=`<svg viewBox="0 0 12 12"><path d="${d}"/></svg>`;return e};

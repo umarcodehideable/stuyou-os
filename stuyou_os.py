@@ -14,7 +14,8 @@ URL = f"http://{HOST}/"
 HERE = Path(__file__).resolve().parent
 TOKEN = secrets.token_urlsafe(32)
 WINDOWS = os.name == "nt"
-SITES = {"syllabi": "https://www.syllabi.mv/games?play"}   # websites that open in a clean window
+# games that open in a clean window (the same ids are in GAMES in index.html)
+SITES = {"syllabi": "https://www.syllabi.mv/games?play", "meeru": "https://play.meeruridergame.com/"}
 programs = {}                  # id -> (name, windows app id)
 scanned = threading.Event()
 

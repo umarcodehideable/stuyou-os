@@ -7,7 +7,7 @@ Stuyou OS is an early design demo (version 0.1). It runs in a browser and looks 
 ## What it has
 
 - Files, Notes, Calculator, Terminal, Paint and Settings
-- A shortcut to [Syllabi Games](https://www.syllabi.mv/games?play), learning games for Maldivian students. It is a separate website made by Syllabi, not part of Stuyou OS
+- A Games folder with shortcuts to [Syllabi Games](https://www.syllabi.mv/games?play) and [Meeru Rider](https://play.meeruridergame.com/). Both are separate websites, not part of Stuyou OS
 - Three wallpapers, light and dark mode, and an optional lock screen password
 - App Maker, which turns an HTML page into an `.ipoexe` program
 - With the Windows helper: your real folders, your installed programs and your VPN
