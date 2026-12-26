@@ -47,6 +47,7 @@ button{background:none;border:0;cursor:pointer}
 .task.open::after{content:"";position:absolute;bottom:2px;width:6px;height:3px;border-radius:3px;background:var(--soft)}
 .task.on::after{width:18px;background:var(--accent)}
 .logo{width:28px;height:28px;color:var(--accent)}
+#full{width:36px;height:40px;border-radius:8px;display:grid;place-items:center;flex:none}#full[hidden]{display:none}#full svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#full:hover{background:var(--hover)}
 #clock{padding:4px 10px;border-radius:8px;text-align:right;font-size:12.5px;line-height:1.35;font-variant-numeric:tabular-nums;white-space:nowrap}
 /* start */
 #menu{position:fixed;left:10px;bottom:62px;width:min(400px,calc(100vw - 20px));max-height:calc(100vh - 80px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px;z-index:9001}
@@ -95,7 +96,7 @@ button{background:none;border:0;cursor:pointer}
 .thumb{width:118px;height:72px;border-radius:9px;background-size:cover;background-position:center;border:2px solid var(--line)}.thumb.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
 .about{padding:28px;text-align:center;margin:auto}.about .logo{width:72px;height:72px}.about h2{margin:10px 0 4px}.about p{color:var(--soft);max-width:36ch;margin:6px auto}
 .view{margin:auto;max-width:100%;max-height:100%}
-@media(max-width:600px){#tasks,#bar{gap:1px}#bar{padding:0 4px}.task,#start{width:40px}#clock{padding:4px;font-size:11px}.side{width:104px}}
+@media(max-width:600px){#full{width:30px}#tasks,#bar{gap:1px}#bar{padding:0 4px}.task,#start{width:40px}#clock{padding:4px;font-size:11px}.side{width:104px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -109,7 +110,7 @@ button{background:none;border:0;cursor:pointer}
 </div>
 <nav id="bar" aria-label="Taskbar">
   <button id="start" aria-label="Start menu" aria-expanded="false"></button>
-  <div id="tasks"></div><button id="clock" aria-label="Clock, open settings"></button>
+  <div id="tasks"></div><button id="full" aria-label="Full screen" title="Full screen" hidden></button><button id="clock" aria-label="Clock, open settings"></button>
 </nav>
 <div id="ctx" hidden></div>
 <dialog id="dlg"><form method="dialog"><p></p><input class="field" autocomplete="off"><div><button class="btn" value="" formnovalidate type="button">Cancel</button><button class="btn pri" value="ok">OK</button></div></form></dialog>
@@ -285,7 +286,7 @@ cloud:{t:'Cloud',w:440,h:470,run(w,b){w.draw=()=>{const box=h('div.set'),msg=h('
    bs.forEach(x=>x.disabled=false)}},em,pw,h('div.row',{},...bs)),msg)}
  b.replaceChildren(box)};w.draw()}},
 ipo:{t:'Program',w:560,h:460,hide:1,run(w,b,{p,a}){w.title(a.name);const key='stuyou-ipo:'+base(p);let d={};try{d=JSON.parse(localStorage.getItem(key))||{}}catch{}
- const f=h('iframe',{title:a.name,style:'flex:1;border:0;width:100%;background:#fff'});f.setAttribute('sandbox','allow-scripts allow-forms allow-modals allow-popups');f.srcdoc=ipoPage(a.html,d);
+ const f=h('iframe',{title:a.name,allow:'fullscreen *',style:'flex:1;border:0;width:100%;background:#fff'});f.setAttribute('sandbox','allow-scripts allow-forms allow-modals allow-popups');f.srcdoc=ipoPage(a.html,d);
  const on=e=>{if(e.source===f.contentWindow&&e.data&&typeof e.data.ipoOpen==='string'){if(isSite(e.data.ipoOpen)&&(!navigator.userActivation||navigator.userActivation.isActive))launch(e.data.ipoOpen);return}
   if(e.source===f.contentWindow&&e.data&&typeof e.data.ipoSave==='object'){const t=JSON.stringify(e.data.ipoSave);if(t.length<1e6)try{localStorage.setItem(key,t)}catch{}}};addEventListener('message',on);w.done=()=>removeEventListener('message',on);b.append(f)}},
 maker:{t:'App Maker',w:560,h:520,run(w,b){let made=null;const name=h('input.field',{placeholder:'Program name, for example My Game',maxLength:40,ariaLabel:'Program name'}),code=h('textarea.field',{placeholder:'Paste HTML code here, or press "Choose HTML file"',spellcheck:false,ariaLabel:'HTML code',style:'height:150px;resize:vertical;font-family:ui-monospace,Consolas,monospace'}),msg=h('p',{});msg.setAttribute('role','status');
@@ -435,6 +436,14 @@ function paintWall(){const k=WALLS[S.wall]?S.wall:'atoll',use=u=>$('#wall').styl
  const i=new Image;i.onload=()=>{try{const c=h('canvas',{width:1920,height:1200});c.getContext('2d').drawImage(i,0,0,1920,1200);c.toBlob(b=>{if(!b)return;const u=URL.createObjectURL(b),p=new Image;p.onload=()=>{flat[k]=`url("${u}")`;if(S.wall===k)use(flat[k])};p.src=u},'image/jpeg',.93)}catch{}};i.src=WALLS[k].slice(5,-2)}
 // the Android back button: closes what is on top, and says false when nothing is open
 function stuyouBack(){if($('#dlg').open)$('#dlg').close('');else if(!$('#lock').hidden)return false;else if(!$('#menu').hidden||!$('#ctx').hidden)hideMenus();else if(active)close_(active);else return false;return true}
+/* ---------- full screen ---------- */
+// the browser can also be in full screen by itself (F11, or started that way); a page cannot leave that, only the F11 key can
+const byKey=()=>!document.fullscreenElement&&matchMedia('(display-mode:fullscreen)').matches;
+function drawFull(){const on=!!document.fullscreenElement||byKey(),b=$('#full'),t=on?'Leave full screen':'Full screen';b.title=t;b.setAttribute('aria-label',t);
+ b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${on?'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5':'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'}"/></svg>`}
+$('#full').hidden=!document.fullscreenEnabled;
+$('#full').onclick=async()=>{if(byKey())return ask('Press the F11 key to leave full screen.',null);try{await(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())}catch{ask('Full screen did not open. Press the F11 key instead.',null)}};
+addEventListener('fullscreenchange',drawFull);addEventListener('resize',drawFull);drawFull();
 /* ---------- start-up ---------- */
 function apply(){document.title=S.name;document.body.classList.toggle('dark',S.dark);document.documentElement.style.setProperty('--accent',S.accent);paintWall();$('#mname').textContent=S.name;if($('#boot'))$('#boot p').textContent=S.name;save();wins.forEach(w=>w.refresh&&w.refresh())}
 function tick(){const n=new Date(),t=n.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});$('#clock').replaceChildren(t,h('br'),n.toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'}));$('#lock .t').textContent=t;$('#lock .d').textContent=n.toLocaleDateString([],{weekday:'long',day:'numeric',month:'long'})}
