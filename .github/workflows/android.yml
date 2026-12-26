@@ -14,6 +14,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build
+        env:
+          OFFICIAL: ${{ github.repository == 'umarcodehideable/stuyou-os' && '1' || '' }}
         run: bash android/build.sh > build.log 2>&1
       - name: Keep the built app
         if: always()

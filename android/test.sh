@@ -48,4 +48,11 @@ tap Games; tap "Meeru Rider"; sleep 8; shot 7-meeru; "$adb" shell input keyevent
 echo "== no internet, after a full restart"; "$adb" shell svc wifi disable; "$adb" shell svc data disable; sleep 3
 "$adb" shell am force-stop com.stuyou.os; sleep 1; "$adb" shell am start -W -n com.stuyou.os/.MainActivity | grep Status; sleep 5; tap Unlock; tap Files; shot 9-offline
 "$adb" logcat -d | grep -E "FATAL|E AndroidRuntime|chromium.*(Uncaught|SEVERE)" | head -20 > out/errors.txt; echo "errors:"; cat out/errors.txt
+echo "== an older app updates itself from the website"; "$adb" shell svc wifi enable; "$adb" shell svc data enable; sleep 12
+rm -rf /tmp/o; cp -r .. /tmp/o; sed -i "s/VERSION='[0-9.]*'/VERSION='0.1.9'/" /tmp/o/index.html; OFFICIAL=1 bash /tmp/o/android/build.sh | tail -1
+[ -f /tmp/t.p12 ] || keytool -genkeypair -keystore /tmp/t.p12 -storepass testtest -alias t -keyalg RSA -keysize 2048 -validity 30 -dname CN=test 2>/dev/null
+"$tools/apksigner" sign --ks /tmp/t.p12 --ks-pass pass:testtest --out /tmp/older.apk /tmp/o/android/out/unsigned.apk 2>/dev/null
+"$adb" uninstall com.stuyou.os; T=180 "$adb" install /tmp/older.apk; "$adb" logcat -c
+for n in 10-before 11-after; do "$adb" shell am force-stop com.stuyou.os; "$adb" shell am start -W -n com.stuyou.os/.MainActivity | grep Status; sleep 15; tap Unlock; tap About; shot $n
+"$adb" shell uiautomator dump /sdcard/u.xml >/dev/null; "$adb" exec-out cat /sdcard/u.xml | grep -oE 'text="(Version|New versions)[^"]*"'; done; "$adb" logcat -d -s StuyouOS
 "$adb" emu kill || true; echo "done after $SECONDS s"

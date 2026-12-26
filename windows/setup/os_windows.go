@@ -52,7 +52,7 @@ func register(dir string, desktop bool) error {
 $dir=$env:STUYOU_DIR; $exe=Join-Path $dir 'Stuyou OS.exe'; $un=Join-Path $dir 'Uninstall Stuyou OS.exe'
 $k='HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\StuyouOS'
 New-Item -Path $k -Force | Out-Null
-$v=@{DisplayName='Stuyou OS';DisplayVersion='0.1.0';Publisher='Stuyou';DisplayIcon=$exe;InstallLocation=$dir;URLInfoAbout='https://stuyou-os.vercel.app';UninstallString=('"'+$un+'" /uninstall')}
+$v=@{DisplayName='Stuyou OS';Publisher='Stuyou';DisplayIcon=$exe;InstallLocation=$dir;URLInfoAbout='https://stuyou-os.vercel.app';UninstallString=('"'+$un+'" /uninstall')}
 foreach($n in $v.Keys){New-ItemProperty -Path $k -Name $n -Value $v[$n] -PropertyType String -Force | Out-Null}
 foreach($n in 'NoModify','NoRepair'){New-ItemProperty -Path $k -Name $n -Value 1 -PropertyType DWord -Force | Out-Null}
 New-ItemProperty -Path $k -Name EstimatedSize -Value ([int]((Get-ChildItem -LiteralPath $dir -File | Measure-Object Length -Sum).Sum/1KB)) -PropertyType DWord -Force | Out-Null
@@ -68,6 +68,9 @@ func unregister(dir string) error {
 	}
 	if err := os.Remove(filepath.Join(dir, appName)); err != nil && !os.IsNotExist(err) {
 		return err
+	}
+	for _, x := range []string{".old", ".new.exe"} { // left over from updates
+		os.Remove(filepath.Join(dir, appName+x))
 	}
 	err := powershell(`foreach($p in 'Programs','Desktop'){$l=Join-Path ([Environment]::GetFolderPath($p)) 'Stuyou OS.lnk'; if(Test-Path -LiteralPath $l){Remove-Item -LiteralPath $l -Force}}
 $k='HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\StuyouOS'; if(Test-Path $k){Remove-Item -Path $k -Force}`).Run()

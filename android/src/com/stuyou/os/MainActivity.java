@@ -17,6 +17,8 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
+import java.io.File;
+import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
@@ -30,10 +32,14 @@ public class MainActivity extends Activity {
     private WebView web;
     private ValueCallback<Uri[]> picking;
     private String saving;
+    private File page; // a newer page that was downloaded, or null for the one inside the app
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        final Updates updates = new Updates(this);
+        page = updates.newest();
+        if (state == null) new Thread(updates::check).start();
         web = new WebView(this);
         web.setBackgroundColor(0xFF06282F);
         WebSettings s = web.getSettings();
@@ -76,7 +82,7 @@ public class MainActivity extends Activity {
             Uri u = r.getUrl();
             if (!ours(u) || !("/".equals(u.getPath()) || "/index.html".equals(u.getPath()))) return null;
             try {
-                return new WebResourceResponse("text/html", "utf-8", getAssets().open("index.html"));
+                return new WebResourceResponse("text/html", "utf-8", page != null ? new FileInputStream(page) : getAssets().open("index.html"));
             } catch (IOException e) {
                 return null;
             }

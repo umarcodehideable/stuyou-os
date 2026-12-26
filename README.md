@@ -2,7 +2,7 @@
 
 An open source desktop by Stuyou, made in Addu City, Maldives.
 
-Stuyou OS is an early design demo (version 0.1). It runs in a browser and looks and works like an operating system: windows, a taskbar, a start menu and its own program type, `.ipoexe`. It does not replace Windows. The plan is to build the full system on Linux.
+Stuyou OS is an early design demo (version 0.2). It runs in a browser and looks and works like an operating system: windows, a taskbar, a start menu and its own program type, `.ipoexe`. It does not replace Windows. The plan is to build the full system on Linux.
 
 ## What it has
 
@@ -26,6 +26,12 @@ Stuyou OS is an early design demo (version 0.1). It runs in a browser and looks 
 
 Press F11 to turn full screen on or off.
 
+## Updates
+
+Stuyou's own `stuyou-os.exe` and Android app update themselves. When they are open, they ask stuyou-os.vercel.app for a newer version, download it, and use it the next time they start. The website sees your internet address when they ask, as with any visit. Every update is signed, and an update without Stuyou's signature is refused. In the Android app this renews the desktop itself. Rare changes to the app around it need a new `.apk`.
+
+Versions that you build yourself do not update themselves. The helper with Python does not either.
+
 ## Your files can disappear
 
 Files you make in Stuyou OS are saved only in your browser. You lose them if you clear the browser's data or close a private window. They also do not follow you to another browser or computer. Do not keep your only copy of anything important here. On the website, you can sign in to Cloud to save them online.
@@ -40,6 +46,7 @@ Your real files on your computer are not affected.
 | `stuyou_os.py` | The Windows helper. It uses only what comes with Python |
 | `Start Stuyou OS.bat` | Starts the helper |
 | `apps/stuyou-os/stuyou-os.exe` | Stuyou OS for Windows in one file. It needs no Python |
+| `release.py` | Makes a new release that installed copies download by themselves |
 | `windows/` | The code of that program and its installer. `python3 windows/build.py` builds both |
 | `examples/` | A sample `.ipoexe` program |
 | `supabase.sql` | Optional setup for cloud saving |
@@ -73,6 +80,7 @@ An `.ipoexe` file is JSON text:
 ## Safety
 
 - The helper and `stuyou-os.exe` answer only your own computer and only the Stuyou OS page. They can list and open files, but they cannot change or delete them.
+- `stuyou-os.exe` can replace only itself, and only with an update that Stuyou signed.
 - The lock screen is part of the demo. It is not real protection.
 - Only install `.ipoexe` programs from people you trust.
 

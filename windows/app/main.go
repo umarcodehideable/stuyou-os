@@ -3,6 +3,7 @@
 // Opens Stuyou OS in its own window and lets it show real folders and programs.
 // It answers only this computer (127.0.0.1) and only the Stuyou OS page.
 // It can look at files and open them. It cannot change or delete them.
+// Stuyou's own release also updates itself (see update.go).
 package main
 
 import (
@@ -170,6 +171,9 @@ func handle(w http.ResponseWriter, r *http.Request) {
 			case <-t.C:
 			}
 		}
+	case "update":
+		ready, _ := updated.Load().(string)
+		reply(w, 200, map[string]any{"auto": updateSite != "", "ready": ready})
 	case "folders":
 		list := []string{}
 		for _, n := range order {
@@ -306,6 +310,9 @@ func waitForClose(step time.Duration) {
 }
 
 func main() {
+	if len(os.Args) > 1 && os.Args[1] == "--check" { // a new version is tried out this way before it is used
+		return
+	}
 	if alreadyRunning() {
 		show(origin+"/", "--start-fullscreen")
 		return
@@ -317,6 +324,7 @@ func main() {
 	}
 	setup()
 	go scan()
+	go keepNew()
 	go http.Serve(l, http.HandlerFunc(handle))
 	if err := show(origin+"/", "--start-fullscreen"); err != nil {
 		message("Stuyou OS could not find a browser to open. Install Microsoft Edge or Google Chrome and try again.")
