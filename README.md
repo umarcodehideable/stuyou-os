@@ -83,3 +83,10 @@ Copyright (C) 2026 Stuyou
 Stuyou OS is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. It comes with no warranty. See [LICENSE](LICENSE).
 
 The Stuyou name and logo are not covered by this licence. If you share your own version, please give it a different name and logo.
+
+## Android app
+
+The `android/` folder is a small Android app that carries `index.html` inside it, so it opens without internet.
+It needs Android 8 or newer. GitHub builds it (`.github/workflows/android.yml`) when the `android` branch changes.
+To build it yourself, set `ANDROID_HOME` to your Android SDK and run `bash android/build.sh`, then sign
+`android/out/unsigned.apk` with your own key. The Stuyou signing key is private and is not in this repository.

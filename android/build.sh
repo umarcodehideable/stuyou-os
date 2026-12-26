@@ -6,7 +6,7 @@ sdk="${ANDROID_HOME:?Set ANDROID_HOME to your Android SDK}"
 tools=$(ls -d "$sdk"/build-tools/3[4-9].* | sort -V | tail -1)
 jar=$(ls -d "$sdk"/platforms/android-3[4-9]/android.jar | sort -V | tail -1)
 rm -rf out; mkdir -p out/classes out/assets out/dex
-sed 's#<head>#<head><script>window.STUYOU_ANDROID=true</script>#' ../index.html > out/assets/index.html
+sed 's#<head>#<head><script>window.STUYOU_ANDROID=true</script>#; s/this computer/this phone/g; s/your other computers/your other devices/g' ../index.html > out/assets/index.html
 "$tools/aapt2" compile --dir res -o out/res.zip
 "$tools/aapt2" link -o out/base.apk -I "$jar" --manifest AndroidManifest.xml -A out/assets \
   --min-sdk-version 26 --target-sdk-version 34 --version-code "${VERSION_CODE:-1}" --version-name "${VERSION_NAME:-0.1.0}" out/res.zip
