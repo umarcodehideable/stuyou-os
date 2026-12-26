@@ -2,13 +2,13 @@
 # Installs the app on an emulator and takes pictures. Uses a throwaway key, or the released app when there is one.
 set -uo pipefail
 cd "$(dirname "$0")"
-sdk="$ANDROID_HOME"; tools=$(ls -d "$sdk"/build-tools/3[4-9].* | sort -V | tail -1)
+export ANDROID_AVD_HOME=/tmp/avd; mkdir -p /tmp/avd; sdk="$ANDROID_HOME"; tools=$(ls -d "$sdk"/build-tools/3[4-9].* | sort -V | tail -1)
 sm=$(ls "$sdk"/cmdline-tools/*/bin/sdkmanager | head -1); am="$(dirname "$sm")/avdmanager"; real="$sdk/platform-tools/adb"
 printf '#!/bin/bash\nexec timeout -k 5 ${T:-60} "%s" "$@"\n' "$real" > /tmp/adb; chmod +x /tmp/adb; adb=/tmp/adb
 img="system-images;android-34;google_apis;x86_64"
 echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null
 sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
-yes | "$sm" --install "emulator" "platform-tools" "$img" >/dev/null 2>&1; echo no | "$am" create avd -n t -k "$img" -d pixel_6 --force >/dev/null 2>&1
+yes | "$sm" --install "emulator" "platform-tools" "$img" >/dev/null 2>&1; echo no | "$am" create avd -n t -k "$img" -d pixel_6 --force 2>&1 | tail -3; ls /tmp/avd
 apk=out/test.apk
 if [ -f ../apps/stuyou-os/stuyou-os.apk ]; then apk=../apps/stuyou-os/stuyou-os.apk
 else
@@ -19,7 +19,7 @@ echo "== testing $apk"; "$tools/apksigner" verify --verbose --print-certs "$apk"
 "$sdk/emulator/emulator" -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 >/tmp/emu.log 2>&1 &
 "$adb" start-server >/dev/null 2>&1
 for i in $(seq 60); do [ "$(T=10 "$adb" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 5; done
-echo "phone ready after $SECONDS s"; tail -3 /tmp/emu.log; sleep 15
+echo "phone ready after $SECONDS s"; tail -3 /tmp/emu.log; [ "$("$adb" get-state 2>/dev/null)" = device ] || { echo "no phone"; exit 1; }; sleep 15
 T=180 "$adb" install -r "$apk"; "$adb" logcat -c
 "$adb" shell am start -W -n com.stuyou.os/.MainActivity; sleep 12
 shot(){ "$adb" exec-out screencap -p > "out/$1.png"; }
