@@ -7,6 +7,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 	"syscall"
 	"unsafe"
 )
@@ -132,4 +133,33 @@ func message(text string) {
 	t, _ := syscall.UTF16PtrFromString(text)
 	c, _ := syscall.UTF16PtrFromString("Stuyou OS")
 	messageBox.Call(0, uintptr(unsafe.Pointer(t)), uintptr(unsafe.Pointer(c)), 0x40)
+}
+
+// showVersion keeps the version right in the Windows list of installed apps, also after an update.
+// It changes only the entry that the installer made for this copy.
+func showVersion() {
+	me, err := os.Executable()
+	if err != nil {
+		return
+	}
+	name, _ := syscall.UTF16PtrFromString(`Software\Microsoft\Windows\CurrentVersion\Uninstall\StuyouOS`)
+	var key syscall.Handle
+	if syscall.RegOpenKeyEx(syscall.HKEY_CURRENT_USER, name, 0, syscall.KEY_QUERY_VALUE|syscall.KEY_SET_VALUE, &key) != nil {
+		return // not installed with the installer
+	}
+	defer syscall.RegCloseKey(key)
+	where, _ := syscall.UTF16PtrFromString("InstallLocation")
+	var kind uint32
+	buf := make([]uint16, 1024)
+	size := uint32(len(buf) * 2)
+	if syscall.RegQueryValueEx(key, where, nil, &kind, (*byte)(unsafe.Pointer(&buf[0])), &size) != nil || kind != syscall.REG_SZ {
+		return
+	}
+	if !strings.EqualFold(filepath.Clean(syscall.UTF16ToString(buf)), filepath.Dir(me)) {
+		return
+	}
+	value, _ := syscall.UTF16PtrFromString("DisplayVersion")
+	text, _ := syscall.UTF16FromString(version)
+	syscall.NewLazyDLL("advapi32.dll").NewProc("RegSetValueExW").Call(uintptr(key), uintptr(unsafe.Pointer(value)), 0,
+		syscall.REG_SZ, uintptr(unsafe.Pointer(&text[0])), uintptr(len(text)*2))
 }

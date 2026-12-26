@@ -189,7 +189,7 @@ const pick=dir=>new Promise(r=>{const i=h('input',{type:'file',multiple:true,web
 const idb=(mode,fn)=>new Promise(r=>{try{const q=indexedDB.open('stuyou-os',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onerror=()=>r(null);q.onsuccess=()=>{const t=q.result.transaction('k',mode).objectStore('k'),x=fn(t);x.onsuccess=()=>r(x.result);x.onerror=()=>r(null)}}catch{r(null)}});
 const kindOf=(n,t='')=>/\.(png|jpe?g|gif|webp|svg|bmp|ico|avif)$/i.test(n)?'img':/\.(mp4|webm|mov|m4v)$/i.test(n)?'video':/\.(mp3|wav|ogg|m4a|flac|aac)$/i.test(n)?'audio':/\.pdf$/i.test(n)?'pdf':'';
 /* ---------- helper program (stuyou_os.py): real folders and programs ---------- */
-const HELP=window.STUYOU_TOKEN||null,PHONE=!!window.STUYOU_ANDROID,VERSION='0.2.1';let PROGS=[],progsReady=false,ROOTS=[];
+const HELP=window.STUYOU_TOKEN||null,PHONE=!!window.STUYOU_ANDROID,VERSION='0.2.2';let PROGS=[],progsReady=false,ROOTS=[];
 async function helper(q,raw){let t;try{t=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json','X-Stuyou-Token':HELP},body:JSON.stringify(q)})}catch{throw Error('The helper has stopped. Open "Start Stuyou OS.bat" again.')}
  if(!t.ok)throw Error(t.status===403&&q.do==='folders'?'The helper was restarted. Refresh this page.':(await t.json()).error);return raw?t.blob():t.json()}
 const pcNode=(root,parts,name,dir)=>dir?{name,dir,kids:async()=>(await helper({do:'list',root,parts})).map(x=>pcNode(root,[...parts,x.name],x.name,x.dir))}:{name,run:()=>helper({do:'open',root,parts}),file:async()=>new File([await helper({do:'read',root,parts},true)],name)};

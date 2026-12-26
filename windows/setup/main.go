@@ -5,6 +5,7 @@
 package main
 
 import (
+	"context"
 	"crypto/rand"
 	"crypto/sha256"
 	"crypto/subtle"
@@ -18,6 +19,7 @@ import (
 	"net"
 	"net/http"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"sync"
@@ -137,6 +139,10 @@ func install(desktop bool) (note string, err error) {
 	if err := register(dir, desktop); err != nil {
 		note = "The shortcuts could not be made. You can open it from this folder: " + dir
 	}
+	// Stuyou OS writes its own version in the Windows list of apps
+	ctx, stop := context.WithTimeout(context.Background(), 30*time.Second)
+	defer stop()
+	exec.CommandContext(ctx, filepath.Join(dir, appName), "--register").Run()
 	return note, nil
 }
 

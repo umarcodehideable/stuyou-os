@@ -21,3 +21,4 @@ func openPath(p string) error     { fmt.Println("OPEN", p); return nil }
 func show(url, size string) error { fmt.Println("SHOW", url, size); return nil }
 func hidden(fs.DirEntry) bool     { return false }
 func message(t string)            { fmt.Println("MESSAGE", t) }
+func showVersion()                { fmt.Println("VERSION", version) }

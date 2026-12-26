@@ -313,6 +313,10 @@ func main() {
 	if len(os.Args) > 1 && os.Args[1] == "--check" { // a new version is tried out this way before it is used
 		return
 	}
+	showVersion()
+	if len(os.Args) > 1 && os.Args[1] == "--register" { // the installer asks for this
+		return
+	}
 	if alreadyRunning() {
 		show(origin+"/", "--start-fullscreen")
 		return
